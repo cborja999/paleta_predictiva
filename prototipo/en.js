@@ -18,6 +18,7 @@ window.EN_DIC = {
 "Temporadas": "Seasons",
 "Tu brief": "Your brief",
 "Racional": "Rationale",
+"Entrená tu ojo": "Train your eye",
 "Inicio": "Home",
 "Creá tu perfil": "Create your profile",
 "Creá tu perfil ": "Create your profile ",

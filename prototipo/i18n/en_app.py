@@ -7,7 +7,7 @@ T = {
 "Qué tan grande fue el movimiento": "How big the move was", "Tu brief en PDF": "Your brief as a PDF", "), capturas en ": "), screenshots in ",
 "está en riesgo, conviene probar poco": "is at risk, best to test small", "Simulación: la confianza es media.": "Simulation: confidence is medium.", "Simulación: la confianza es alta.": "Simulation: confidence is high.",
 "RACIONAL": "RATIONALE", "TEMPORADAS": "SEASONS", "ELEGÍ LA TEMPORADA": "CHOOSE THE SEASON", "PERFIL DE LA MARCA": "BRAND PROFILE",
-"Temporadas": "Seasons", "Tu brief": "Your brief", "Racional": "Rationale", "Inicio": "Home",
+"Temporadas": "Seasons", "Tu brief": "Your brief", "Racional": "Rationale", "Entrená tu ojo": "Train your eye", "Inicio": "Home",
 "Creá tu perfil": "Create your profile", "Creá tu perfil ": "Create your profile ",
 "Creá el perfil de tu marca": "Create your brand profile", "Ver sin perfil": "Browse without a profile",
 "Editar el perfil": "Edit profile", "Editá tu perfil": "Edit your profile", "Entrar como ": "Enter as ",

@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Entrená tu ojo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: la misma app, seca y clara, con un guiño de revista de moda al revelar la respuesta.
+   IDEA: un carrusel de desfiles icónicos que se hojea de a una foto.
+   PICTURE: la foto del look ocupa media pantalla; al responder, la marca aparece escrita sobre la foto.
+   COLOUR and TYPE: blanco, azul noche #142638, verde acierto, rojo error; Inter, la marca en mayúsculas espaciadas como el logo.
+   LAYOUT: una columna de celular, centrada en pantallas grandes. */
+:root{color-scheme:light;--bg:#ffffff;--ink:#111713;--navy:#142638;--muted:#5b605c;--line:#d6d5d0;--ok:#15573d;--bad:#902a32;--focus:#3b3fd6}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#ecebe7;color:var(--ink);font:500 16px/1.4 Inter,system-ui,sans-serif}
+.app{max-width:430px;min-height:100vh;margin:0 auto;background:var(--bg);display:flex;flex-direction:column;padding-bottom:28px}
+header{border-bottom:1px solid var(--ink);padding:14px 16px 10px;display:flex;flex-direction:column;gap:10px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.logo{font-size:15px;font-weight:700;letter-spacing:.14em}
+.perfil{background:#071814;color:#fff;font-size:13px;padding:8px 10px}
+nav{display:flex;gap:2px;font-size:14px;flex-wrap:wrap}
+nav a{padding:8px;color:inherit;text-decoration:none}
+nav .on{background:#071814;color:#fff;font-weight:700}
+h1{margin:18px 16px 0;font-size:32px;line-height:1;font-weight:800;color:var(--navy);letter-spacing:-.01em}
+.baja{margin:8px 16px 0;font-size:15px;color:var(--muted)}
+.marcador{margin:16px 16px 0;display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--muted)}
+.marcador b{color:var(--ink)}
+.carrusel{margin-top:10px;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.carrusel::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:start;padding:0 16px;display:flex;flex-direction:column}
+.marco{position:relative;overflow:hidden}
+.marco img{width:100%;aspect-ratio:358/430;object-fit:cover;object-position:center 22%;display:block;background:#eee;transition:filter .5s}
+.marco.visto img{filter:brightness(.82)}
+.prenda{margin:0 0 8px;font-size:15px;font-weight:700;line-height:1.3;letter-spacing:.06em;text-transform:uppercase;color:var(--ink)}
+.prenda span{color:var(--muted)}
+.sello{position:absolute;right:12px;top:12px;width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 4px #fff}
+.revela{position:absolute;left:0;right:0;bottom:0;padding:70px 18px 18px;background:linear-gradient(to top,rgba(8,12,20,.86),rgba(8,12,20,.55) 55%,rgba(8,12,20,0));color:#fff;display:flex;flex-direction:column;gap:6px}
+.rv-marca{font-family:Inter,sans-serif;font-weight:700;font-size:clamp(30px,9vw,38px);line-height:1;letter-spacing:.14em;text-transform:uppercase}
+.rv-temp{font-family:Inter,sans-serif;font-weight:700;font-size:14px;line-height:1.3;letter-spacing:.14em;text-transform:uppercase;opacity:.92}
+.rv-temp em{font-style:normal;font-weight:500;opacity:.8;margin-left:8px}
+.cara{margin-top:12px;display:flex;justify-content:center}
+.cara svg{width:52px;height:52px;display:block}
+.opc{margin-top:12px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.opc button{height:48px;padding:0 4px;background:#fff;color:var(--navy);border:1.5px solid var(--navy);font:800 15px Inter,sans-serif;cursor:pointer}
+.opc button.bien{background:var(--ok);border-color:var(--ok);color:#fff}
+.opc button.mal{background:var(--bad);border-color:var(--bad);color:#fff}
+.opc button.apagado{opacity:.4}
+.opc button:disabled{cursor:default}
+.ctrl{margin:16px 16px 0;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.flecha{width:48px;height:48px;border:1.5px solid var(--navy);background:#fff;color:var(--navy);font:800 20px Inter,sans-serif;cursor:pointer}
+.flecha:disabled{border-color:var(--line);color:#b0afa9;cursor:default}
+.puntos{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.puntos span{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.puntos span.ac{background:var(--navy)}
+.puntos span.ok{background:var(--ok)}
+.puntos span.no{background:var(--bad)}
+.reini{margin:12px 16px 0;align-self:flex-start;background:none;border:0;padding:6px 0;color:var(--navy);font:700 14px Inter,sans-serif;cursor:pointer;text-decoration:underline}
+.nota{margin:10px 16px 0;font-size:12px;color:var(--muted)}
+button:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+[hidden]{display:none!important}
+.l{transition:color .45s ease}
+.l.pinta{color:var(--c)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (prefers-reduced-motion:no-preference){
+  .carrusel{scroll-behavior:smooth}
+  .sello,.cara{animation:pop .28s ease-out}
+  @keyframes pop{from{transform:scale(.6);opacity:0}}
+  .revela{animation:sube .55s cubic-bezier(.2,.8,.2,1)}
+  .rv-marca{animation:sube .6s .08s cubic-bezier(.2,.8,.2,1) both}
+  .rv-temp{animation:sube .6s .2s cubic-bezier(.2,.8,.2,1) both}
+  @keyframes sube{from{transform:translateY(18px);opacity:0}}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="top"><a class="logo" href="index.html" style="color:inherit;text-decoration:none">PALETA PREDICTIVA</a><a class="perfil" href="index.html#perfil" style="text-decoration:none">Creá tu perfil</a></div>
+    <nav aria-label="Secciones"><a href="index.html#temporadas">Temporadas</a><a href="index.html#brief/FW2025">Tu brief</a><a href="index.html#racional">Racional</a><a class="on" href="entrena.html" aria-current="page">Entrená tu ojo</a></nav>
+  </header>
+
+  <h1 id="titulo">ENTRENÁ TU OJO</h1>
+  <p class="baja">Interactuá con artículos de desfiles icónicos y adiviná de qué marca es cada uno.</p>
+  <div class="marcador"><span id="cuenta"></span><span>Acertaste <b id="aciertos">0</b> de <b id="jugadas">0</b></span></div>
+  <div class="carrusel" id="carrusel" tabindex="0" aria-label="Looks de pasarela"></div>
+  <div class="ctrl">
+    <button class="flecha" id="ant" type="button" aria-label="Look anterior">←</button>
+    <div class="puntos" id="puntos" aria-hidden="true"></div>
+    <button class="flecha" id="sig" type="button" aria-label="Look siguiente">→</button>
+  </div>
+  <button class="reini" id="reini" type="button">Empezar de nuevo</button>
+</div>
+<script>
+{
+  // Las fotos van en prototipo/fotos/entrena-NN.jpg (no se suben a GitHub, como el resto de las fotos de desfiles).
+  // Cada look: foto, marca correcta, temporada (como figura en Vogue Runway) y artículo. Ordenados por año.
+  // Las otras 3 marcas de cada tarjeta salen al azar de las marcas del mazo, distintas en cada partida.
+  const LOOKS = [
+    { foto: "fotos/entrena-01.jpg", marca: "Chanel", temporada: "Fall 1991", articulo: "Saco de bouclé rojizo" },
+    { foto: "fotos/entrena-02.jpg", marca: "Chanel", temporada: "Fall 1994", articulo: "Campera de piel bicolor" },
+    { foto: "fotos/entrena-03.jpg", marca: "Louis Vuitton", temporada: "Fall 1998", articulo: "Musculosa con sisa americana" },
+    { foto: "fotos/entrena-04.jpg", marca: "Louis Vuitton", temporada: "Fall 1998", articulo: "Camisa sastrera azul marino" },
+    { foto: "fotos/entrena-05.jpg", marca: "Hermès", temporada: "Spring 1999", articulo: "Vestido camisero largo" },
+    { foto: "fotos/entrena-06.jpg", marca: "Celine", temporada: "Fall 2004", articulo: "Tapado de gamuza" },
+    { foto: "fotos/entrena-07.jpg", marca: "Hermès", temporada: "Spring 2006", articulo: "Camisa de satén estampada" },
+    { foto: "fotos/entrena-08.jpg", marca: "Givenchy", temporada: "Fall 2011", articulo: "Sweater estampado" },
+    { foto: "fotos/entrena-09.jpg", marca: "Gucci", temporada: "Fall 2014", articulo: "Campera de cuero con cordones laterales" },
+    { foto: "fotos/entrena-10.jpg", marca: "Givenchy", temporada: "Fall 2015", articulo: "Blazer con apliques metálicos" },
+    { foto: "fotos/entrena-11.jpg", marca: "Miu Miu", temporada: "Spring 2018", articulo: "Vestido de guipur bicolor" },
+    { foto: "fotos/entrena-12.jpg", marca: "Loewe", temporada: "Spring 2024", articulo: "Campera aviadora de cuero" },
+    { foto: "fotos/entrena-13.jpg", marca: "Tom Ford", temporada: "Fall 2025", articulo: "Pantalón de cuero corte jean" },
+    { foto: "fotos/entrena-14.jpg", marca: "Rick Owens", temporada: "Spring 2026", articulo: "Campera bomber con mangas globo" },
+    { foto: "fotos/entrena-15.jpg", marca: "Balenciaga", temporada: "Spring 2027", articulo: "Pantalón cargo ancho" }
+  ];
+  const MARCAS = [...new Set(LOOKS.map((l) => l.marca))];
+  const mezclar = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const OK = '<svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+  const NO = '<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+  const FELIZ = '<svg viewBox="0 0 56 56" role="img" aria-label="Cara feliz: acertaste"><circle cx="28" cy="28" r="27" fill="#15573d"/><circle cx="20" cy="23" r="3.5" fill="#fff"/><circle cx="36" cy="23" r="3.5" fill="#fff"/><path d="M17 33c3 5 7 7.5 11 7.5s8-2.5 11-7.5" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/></svg>';
+  const TRISTE = '<svg viewBox="0 0 56 56" role="img" aria-label="Cara triste: no acertaste"><circle cx="28" cy="28" r="27" fill="#902a32"/><circle cx="20" cy="23" r="3.5" fill="#fff"/><circle cx="36" cy="23" r="3.5" fill="#fff"/><path d="M18 41c3-4.5 6.5-6.5 10-6.5s7 2 10 6.5" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/></svg>';
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const $ = (id) => document.getElementById(id);
+  // Colores de la pasarela, los mismos que pintan las letras del home de la app
+  const TONOS = ['#dda5b5', '#d0baab', '#68483b', '#e86029', '#181719', '#2f3656', '#908581', '#46785a', '#af1625'];
+  const TONOS_FOTO = ['#dda5b5', '#e86029', '#d0baab', '#c3b7a9', '#908581'];
+  const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const letras = (el, texto, tonos) => {
+    let k = 0;
+    el.innerHTML = '<span class="sr">' + esc(texto) + '</span><span aria-hidden="true">' + texto.split('').map((ch) => ch === ' ' ? ' ' : '<span class="l" style="--c:' + tonos[k++ % tonos.length] + '">' + esc(ch) + '</span>').join('') + '</span>';
+    const ls = el.querySelectorAll('.l');
+    ls.forEach((l) => {
+      l.addEventListener('mouseenter', () => { clearTimeout(l._t); l.classList.add('pinta'); });
+      l.addEventListener('mouseleave', () => { l._t = setTimeout(() => l.classList.remove('pinta'), 900); });
+    });
+    const ola = (paso, dura) => { if (quieto) return; ls.forEach((l, i) => { setTimeout(() => l.classList.add('pinta'), i * paso); setTimeout(() => l.classList.remove('pinta'), dura + i * paso); }); };
+    el.addEventListener('touchstart', () => ola(40, 1400), { passive: true });
+    return ola;
+  };
+  letras($('titulo'), 'ENTRENÁ TU OJO', TONOS)(55, 1600);
+  const car = $('carrusel');
+  let resp = [], actual = 0;
+
+  const marcador = () => {
+    const hechas = resp.filter((r) => r !== null);
+    $('aciertos').textContent = hechas.filter(Boolean).length;
+    $('jugadas').textContent = hechas.length;
+    $('cuenta').textContent = (actual + 1) + ' / ' + LOOKS.length;
+    $('puntos').innerHTML = LOOKS.map((_, k) => '<span class="' + (resp[k] === true ? 'ok' : resp[k] === false ? 'no' : k === actual ? 'ac' : '') + '"></span>').join('');
+    $('ant').disabled = actual === 0; $('sig').disabled = actual >= LOOKS.length - 1;
+  };
+
+  const armar = () => {
+    resp = LOOKS.map(() => null); actual = 0;
+    LOOKS.forEach((l) => { l.opciones = mezclar([l.marca].concat(mezclar(MARCAS.filter((m) => m !== l.marca)).slice(0, 3))); });
+    car.innerHTML = LOOKS.map((l, k) =>
+      '<article class="slide" data-k="' + k + '" aria-label="Look ' + (k + 1) + ' de ' + LOOKS.length + '">' +
+        '<p class="prenda"><span>Artículo:</span> ' + esc(l.articulo) + '</p>' +
+        '<div class="marco"><img src="' + esc(l.foto) + '" alt="Look de pasarela: ' + esc(l.articulo.toLowerCase()) + '"' + (k ? ' loading="lazy"' : '') + '>' +
+          '<span class="sello" hidden></span>' +
+          '<div class="revela" hidden aria-live="polite"><span class="rv-marca"></span><span class="rv-temp"></span></div></div>' +
+        '<div class="cara" hidden></div>' +
+        '<div class="opc" role="group" aria-label="¿De qué marca es?">' + l.opciones.map((m) => '<button type="button" data-m="' + esc(m) + '">' + esc(m) + '</button>').join('') + '</div>' +
+      '</article>').join('');
+    car.scrollLeft = 0; marcador();
+  };
+
+  car.addEventListener('click', (e) => {
+    const b = e.target.closest('.opc button'); if (!b || b.disabled) return;
+    const slide = b.closest('.slide'), k = +slide.dataset.k, l = LOOKS[k], bien = b.dataset.m === l.marca;
+    resp[k] = bien;
+    slide.querySelectorAll('.opc button').forEach((x) => {
+      x.disabled = true;
+      if (x.dataset.m === l.marca) x.classList.add('bien');
+      else if (x === b) x.classList.add('mal');
+      else x.classList.add('apagado');
+    });
+    const sello = slide.querySelector('.sello');
+    sello.hidden = false; sello.style.background = bien ? 'var(--ok)' : 'var(--bad)'; sello.innerHTML = bien ? OK : NO;
+    sello.setAttribute('role', 'img'); sello.setAttribute('aria-label', bien ? 'Acertaste' : 'No acertaste');
+    const rv = slide.querySelector('.revela');
+    rv.hidden = false; slide.querySelector('.marco').classList.add('visto');
+    const olaM = letras(rv.querySelector('.rv-marca'), l.marca.toUpperCase(), TONOS_FOTO);
+    const olaT = letras(rv.querySelector('.rv-temp'), l.temporada.toUpperCase(), TONOS_FOTO);
+    if (l.coleccion) rv.querySelector('.rv-temp').insertAdjacentHTML('beforeend', '<em>' + esc(l.coleccion) + '</em>');
+    setTimeout(() => { olaM(70, 1500); olaT(30, 1500); }, 450);
+    const cara = slide.querySelector('.cara'); cara.hidden = false; cara.innerHTML = bien ? FELIZ : TRISTE;
+    marcador();
+  });
+
+  const ir = (k) => { k = Math.max(0, Math.min(LOOKS.length - 1, k)); const s = car.children[k]; if (s) car.scrollTo({ left: s.offsetLeft - car.offsetLeft }); actual = k; marcador(); };
+  $('ant').addEventListener('click', () => ir(actual - 1));
+  $('sig').addEventListener('click', () => ir(actual + 1));
+  car.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') { e.preventDefault(); ir(actual + 1); } if (e.key === 'ArrowLeft') { e.preventDefault(); ir(actual - 1); } });
+  let t; car.addEventListener('scroll', () => { clearTimeout(t); t = setTimeout(() => { const k = Math.round(car.scrollLeft / car.clientWidth); if (k !== actual) { actual = k; marcador(); } }, 80); });
+  $('reini').addEventListener('click', armar);
+
+  armar();
+}
+</script>
+</body>
+</html>
