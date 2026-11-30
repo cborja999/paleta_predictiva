@@ -20,7 +20,8 @@ body{margin:0;background:#ecebe7;color:var(--ink);font:500 16px/1.4 Inter,system
 header{border-bottom:1px solid var(--ink);padding:14px 16px 10px;display:flex;flex-direction:column;gap:10px}
 .top{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .logo{font-size:15px;font-weight:700;letter-spacing:.14em}
-.perfil{background:#071814;color:#fff;font-size:13px;padding:8px 10px}
+.volver{font-size:14px;font-weight:700;color:inherit;text-decoration:none;border-bottom:1.5px solid currentColor;padding-bottom:1px}
+.volver:hover{border-bottom-width:3px}
 nav{display:flex;gap:2px;font-size:14px;flex-wrap:wrap}
 nav a{padding:8px;color:inherit;text-decoration:none}
 nav .on{background:#071814;color:#fff;font-weight:700}
@@ -78,8 +79,7 @@ button:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 <body>
 <div class="app">
   <header>
-    <div class="top"><a class="logo" href="index.html" style="color:inherit;text-decoration:none">PALETA PREDICTIVA</a><a class="perfil" href="index.html#perfil" style="text-decoration:none">Creá tu perfil</a></div>
-    <nav aria-label="Secciones"><a href="index.html#temporadas">Temporadas</a><a href="index.html#brief/FW2025">Tu brief</a><a href="index.html#racional">Racional</a><a class="on" href="entrena.html" aria-current="page">Entrená tu ojo</a></nav>
+    <div class="top"><a class="logo" href="index.html" style="color:inherit;text-decoration:none">PALETA PREDICTIVA</a><a class="volver" id="volver" href="index.html#temporadas">← Volver</a></div>
   </header>
 
   <h1 id="titulo">ENTRENÁ TU OJO</h1>
@@ -94,6 +94,8 @@ button:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
   <button class="reini" id="reini" type="button">Empezar de nuevo</button>
 </div>
 <script>
+// Volver: a la página anterior si viene de la app; si no, a las temporadas
+document.getElementById('volver').addEventListener('click', function(e){ if (document.referrer && new URL(document.referrer).origin === location.origin && history.length > 1){ e.preventDefault(); history.back(); } });
 {
   // Las fotos van en prototipo/fotos/entrena-NN.jpg (no se suben a GitHub, como el resto de las fotos de desfiles).
   // Cada look: foto, marca correcta, temporada (como figura en Vogue Runway) y artículo. Ordenados por año.
