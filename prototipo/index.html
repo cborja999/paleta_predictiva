@@ -1290,16 +1290,12 @@ function curvita(t){
           '<p class="donde">' + nomS(t.temporada) + ' · ' + (RUBRO_NOM[t.rubro] || '') + ' · desfiles de ' + mes(t.mes_desfile) + '</p>' +
           '<div class="lt-f-chica"><span class="f">' + img(t, 2) + '</span>' + curvita(t) + '</div>' +
           '<div class="lt-sp-nums grande"><div><b>' + pct(t.bruto_pct) + '</b><span>búsquedas de «' + esc(t.termino) + '»</span></div><div><b class="' + (sube ? '' : 'riesgo-num') + '">' + pct(t.cambio_pct) + '</b><span>' + (sube ? 'por encima' : 'por debajo') + ' de su temporada</span></div></div>' +
-          '<p class="f-frase">' + frase + '</p>' +
           '<dl class="lt-f-datos"><div><dt>Confianza</dt><dd>' + t.confianza + '</dd></div><div><dt>Cuánto apostar</dt><dd>' + APUESTA[t.apuesta] + '</dd></div><div><dt>Fuente</dt><dd><a href="' + t.url_fuente + '" target="_blank" rel="noopener">' + t.medio + '</a></dd></div><div><dd><span class="tag">Calculado</span></dd></div></dl>' +
           prensaHTML(t) +
         '</div>' +
         '<div class="lt-f-alta">' + img(t, 1) + '<span class="lt-sellos">' + sello(t) + '</span>' + sticker(t) + pie(t, 1) + '</div>' +
       '</div><div class="lt-f-resto">' + bloqueFoto(t) +
         (aviso ? '<div class="advertencia" role="note"><p>Advertencia · comparabilidad</p><p>' + esc(aviso) + '</p></div>' : '') +
-        '<section class="vs"><div class="bloque-cab"><div><h2 class="subt">Búsquedas: ' + t.nombre + ' vs. temporada</h2><p class="chica">Año posterior al desfile vs. año anterior · búsquedas globales</p></div></div>' +
-          barrasVs(t.nombre, t.bruto_pct, 'Su temporada', t.temporada_pct, sube ? 'var(--oscuro)' : 'var(--r-num)') +
-          '<p class="formula">' + formula + '</p></section>' +
         curva(t) +
         '<dl class="datos-f">' +
           '<div><dt>En Google</dt><dd>“' + esc(t.termino) + '”</dd></div>' +
