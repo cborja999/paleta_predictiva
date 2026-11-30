@@ -1,27 +1,46 @@
 id,tu,plural,rasgo1,rasgo2,rasgo3,estado
-pillbox-hat-ss2025,Tu sombrero,0,Sin ala ni visera,"Copa baja, con tapa plana",Lados rectos,diseño del grupo
-pencil-skirt-ss2025,Tu pollera,0,"Tiro alto, a la cintura","Se angosta hacia el ruedo, ajustada en cadera y muslos",Largo a la rodilla o apenas debajo,borrador a revisar
-chiffon-cape-ss2025,Tu capa,0,"Cae desde los hombros, sin mangas armadas",Tela liviana y transparente o semitransparente,Cae suelta y con movimiento,borrador a revisar
-sequin-dress-ss2025,Tu vestido,0,Es un vestido,Cubierto de lentejuelas en gran parte,Brilla y refleja la luz,borrador a revisar
-80s-blazer-ss2025,Tu blazer,0,"Hombros marcados, con hombrera","Corte amplio o recto, no entallado",Solapas anchas,borrador a revisar
-bubble-skirt-ss2025,Tu pollera,0,"Ruedo recogido hacia adentro, que forma un globo",Volumen en el cuerpo de la pollera,Largo corto o hasta la rodilla,borrador a revisar
+pencil-skirt,Tu pollera,0,"Tiro alto, a la cintura",Ajustada en cadera y muslos,"Recta hasta el ruedo, sin vuelo","propuesta, falta OK del grupo"
+hot-pants,Tu short,0,"Muy corto, termina arriba del muslo",Ajustado a la pierna,"Tela de vestir, no jean ni deportiva","propuesta, falta OK del grupo"
+sheer-skirt,Tu pollera,0,La tela deja ver la pierna,"Tela liviana: gasa, tul u organza",Largo por debajo de la rodilla,"propuesta, falta OK del grupo"
+slip-skirt,Tu pollera,0,"Tela fluida con brillo suave, tipo satén","Cae pegada al cuerpo, sin volumen armado",Largo a la rodilla o más abajo,"propuesta, falta OK del grupo"
+halter-dress,Tu vestido,0,Se sostiene de una tira o cuello que rodea la nuca,Hombros al aire,Corte en diagonal desde la axila hacia el cuello,"propuesta, falta OK del grupo"
+fringe-jacket,Tu campera,0,Flecos que cuelgan sueltos,"Flecos largos, que se mueven al caminar","Los flecos ocupan buena parte de la campera, no solo un borde","propuesta, falta OK del grupo"
+mini-dress,Tu vestido,0,El ruedo termina arriba de la mitad del muslo,Sin mangas: con breteles o hombros al aire,"Textura o apliques que se notan: crochet, flores o bordado","propuesta, falta OK del grupo"
+lavender-dress,Tu vestido,0,Color lavanda o lila claro,Un solo color en todo el vestido,"Tono suave, no violeta fuerte","propuesta, falta OK del grupo"
+pillbox-hat,Tu sombrero,0,Sin visera ni borde alrededor,"Bajo, con la parte de arriba plana","Lados rectos, como un cilindro","propuesta, falta OK del grupo"
+cigarette-pants,Tu pantalón,0,Pierna recta y angosta,Largo hasta el tobillo,"Tela de vestir, sin elástico","propuesta, falta OK del grupo"
+faux-fur-coat,Tu abrigo,0,Pelo largo o esponjoso en todo el abrigo,Se ve grueso y con volumen,Largo hasta la cadera o más abajo,"propuesta, falta OK del grupo"
+tailored-trousers,Tu pantalón,0,Pierna recta o amplia que cae derecha,Largo hasta el zapato,"Tela de vestir, sin elástico ni detalles deportivos","propuesta, falta OK del grupo"
+leather-dress,Tu vestido,0,Cuero o símil cuero en todo el vestido,Largo por debajo de la rodilla,"Silueta suelta, no ajustada al cuerpo","propuesta, falta OK del grupo"
+turtleneck,Tu polera,0,"Cuello alto, hasta debajo de la pera",Manga larga,Tejido de punto o tela que se estira,"propuesta, falta OK del grupo"
+feather-dress,Tu vestido,0,Plumas o algo que las imita,Las plumas dan volumen y se mueven,"Plumas en una zona grande: ruedo, mangas o todo el vestido","propuesta, falta OK del grupo"
+green-dress,Tu vestido,0,Color verde,Un solo color en todo el vestido,Largo por debajo de la rodilla,"propuesta, falta OK del grupo"
+leopard-print,Tu prenda,0,Estampado de leopardo: manchas con borde oscuro,"Manchas sobre fondo marrón, beige o dorado",El estampado cubre toda la prenda,"propuesta, falta OK del grupo"
+tea-length-dress,Tu vestido,0,"El ruedo cae a media pierna, entre la rodilla y el tobillo",Se ve el tobillo: no llega al piso,"Falda con caída o vuelo, no ajustada","propuesta, falta OK del grupo"
+cashmere-pants,Tu pantalón,0,Tejido suave de lana o punto,"Pierna suelta, recta o amplia","Color neutro: negro, gris, beige o camel","propuesta, falta OK del grupo"
+pillbox-hat-ss2025,Tu sombrero,0,Sin visera ni borde alrededor,"Bajo, con la parte de arriba plana","Lados rectos, como un cilindro","propuesta, falta OK del grupo"
+pencil-skirt-ss2025,Tu pollera,0,"Tiro alto, a la cintura",Ajustada en cadera y muslos,"Recta hasta el ruedo, sin vuelo","propuesta, falta OK del grupo"
+chiffon-cape-ss2025,Tu capa,0,"Cae desde los hombros, sin mangas","Tela liviana, transparente o casi",Cae suelta y con movimiento,"propuesta, falta OK del grupo"
+sequin-dress-ss2025,Tu vestido,0,Tiene lentejuelas,Las lentejuelas cubren casi todo el vestido,"Brillo metálico: dorado, plateado o bronce","propuesta, falta OK del grupo"
+80s-blazer-ss2025,Tu blazer,0,"Hombros marcados, con hombrera","Corte amplio o recto, no entallado",Solapas anchas,"propuesta, falta OK del grupo"
+bubble-skirt-ss2025,Tu pollera,0,"Ruedo recogido hacia adentro, que forma un globo",Volumen en el cuerpo de la pollera,Largo corto o hasta la rodilla,"propuesta, falta OK del grupo"
 wide-leg-jeans-ss2025,Tu jean,0,Tiro medio,La pierna no se angosta,Calce suelto desde la cadera,diseño del grupo
-statement-sunglasses-ss2025,Tus anteojos,1,Son anteojos de sol,"Marco grande o de forma llamativa (envolvente, geométrico, tipo máscara)",El marco se nota de lejos: es protagonista,borrador a revisar
-one-leg-pants-ss2025,Tu pantalón,0,Es un pantalón,"Una pierna es distinta de la otra: más corta, cortada o sin tela","La diferencia entre las piernas es a propósito, no un doblez",borrador a revisar
-tutu-skirt-ss2025,Tu pollera,0,Capas de tul o de tela transparente,Volumen que se abre desde la cintura,"Largo corto, por encima de la rodilla",borrador a revisar
-dress-over-pants-ss2025,Tu look,0,Se ve un vestido,Debajo del vestido se ve un pantalón,El vestido cubre por lo menos hasta la cadera,borrador a revisar
-polka-dot-ss2025,Tu prenda,0,Estampado de lunares,Lunares repetidos en toda la prenda,Lunares de un color sobre un fondo de otro color,borrador a revisar
-breton-sweater-ss2025,Tu sweater,0,Es un sweater o tejido de punto,Rayas horizontales,"Rayas de dos colores, como azul marino y blanco",borrador a revisar
-brooch-fw2025,Tu broche,0,Es un broche o prendedor,"Se lleva prendido sobre la ropa: solapa, pecho o cuello","Es decorativo: piedras, metal o una forma llamativa",borrador a revisar
-black-lace-fw2025,Tu prenda,0,Tiene encaje,El encaje es negro,"El encaje cubre buena parte de la prenda, no solo un borde",borrador a revisar
-statement-coat-fw2025,Tu tapado,0,"Es un tapado, largo por debajo de la cadera",Volumen o silueta grande,"Un detalle llamativo: color fuerte, pelo, textura o estampado",borrador a revisar
-cardigan-fw2025,Tu cárdigan,0,Tejido de punto,"Abierto adelante, con botones o cruzado","Suelto y con caída, para llevar en capas",borrador a revisar
-thigh-high-boots-fw2025,Tus botas,1,Son botas,La caña llega por encima de la rodilla,Caña ajustada a la pierna,borrador a revisar
-asymmetric-jacket-fw2025,Tu saco,0,Es un saco o chaqueta,"Cierre, cruce o solapa corridos hacia un costado","Los dos lados no son iguales: largo, ruedo o cuello distintos",borrador a revisar
-ruffle-collar-fw2025,Tu prenda,0,Tiene cuello,"El cuello tiene volados, plisado o fruncido",El cuello es protagonista: alto o grande,borrador a revisar
-floral-print-fw2025,Tu prenda,0,Estampado de flores,Las flores cubren toda la prenda,"Flores reconocibles, no un estampado abstracto",borrador a revisar
-pearl-necklace-fw2025,Tu collar,0,Es un collar,Tiene perlas,"Las perlas son protagonistas: grandes, muchas o en varias vueltas",borrador a revisar
-pencil-skirt-fw2025,Tu pollera,0,"Tiro alto, a la cintura","Se angosta hacia el ruedo, ajustada en cadera y muslos",Largo a la rodilla o apenas debajo,borrador a revisar
-neon-dress-fw2025,Tu vestido,0,Es un vestido,"Color flúor o muy saturado: verde, rosa, amarillo o naranja",Un solo color domina todo el vestido,borrador a revisar
-polka-dot-fw2025,Tu prenda,0,Estampado de lunares,Lunares repetidos en toda la prenda,Lunares de un color sobre un fondo de otro color,borrador a revisar
-jogging-pants-fw2025,Tu pantalón,0,Es un pantalón,Cintura con elástico o cordón,"Detalle deportivo: puños, bandas a los costados o tela técnica",borrador a revisar
+statement-sunglasses-ss2025,Tus anteojos,1,"Forma llamativa: envolvente, geométrica o tipo máscara",Se notan de lejos: marco grueso o lentes grandes,"Lentes de color, espejados o muy oscuros","propuesta, falta OK del grupo"
+one-leg-pants-ss2025,Tu pantalón,0,Las dos piernas no son iguales,Un lado deja ver la pierna: es más corto o no tiene tela,"La diferencia es parte del diseño, no un doblez","propuesta, falta OK del grupo"
+tutu-skirt-ss2025,Tu pollera,0,Capas de tul o de tela translúcidas,Volumen que se abre desde la cintura,Varias capas que se ven en el ruedo,"propuesta, falta OK del grupo"
+dress-over-pants-ss2025,Tu look,0,Se ve un vestido o una túnica larga,Debajo del vestido se ve un pantalón,El vestido llega por lo menos hasta la cadera,"propuesta, falta OK del grupo"
+polka-dot-ss2025,Tu prenda,0,Estampado de lunares,Los lunares cubren toda la prenda,Lunares de un color sobre fondo de otro,"propuesta, falta OK del grupo"
+breton-sweater-ss2025,Tu sweater,0,Rayas horizontales,"Dos colores que contrastan, como azul marino y blanco",Las rayas cubren todo el sweater,"propuesta, falta OK del grupo"
+brooch-fw2025,Tu broche,0,"Decorado con piedras, perlas, metal o esmalte","Tiene una forma o figura: flor, moño, animal u objeto","Tamaño que se nota: mediano, grande o varios juntos","propuesta, falta OK del grupo"
+black-lace-fw2025,Tu prenda,0,"Tela de encaje, calada con dibujo",El encaje es negro,"El encaje cubre buena parte de la prenda, no solo un borde","propuesta, falta OK del grupo"
+statement-coat-fw2025,Tu tapado,0,Largo por debajo de la cadera,Silueta grande: amplio o con mucho volumen,"Un detalle fuerte: forma de capa, cuello grande, color o textura","propuesta, falta OK del grupo"
+cardigan-fw2025,Tu cárdigan,0,Tejido de punto,"Abierto adelante, con botones o cruzado","Suelto, no ajustado al cuerpo","propuesta, falta OK del grupo"
+thigh-high-boots-fw2025,Tus botas,1,La caña llega por encima de la rodilla,Caña ajustada a la pierna,"Caña lisa, sin hebillas ni cordones","propuesta, falta OK del grupo"
+asymmetric-jacket-fw2025,Tu saco,0,Los dos lados del saco no son iguales,"La diferencia se ve de frente: cierre, ruedo o cuello corridos","Es parte del diseño, no una arruga ni cómo está puesto","propuesta, falta OK del grupo"
+ruffle-collar-fw2025,Tu prenda,0,"Volados, plisado o fruncido en el cuello",El cuello es grande o alto: se nota de lejos,Los volados enmarcan la cara o el escote,"propuesta, falta OK del grupo"
+floral-print-fw2025,Tu prenda,0,Estampado de flores,Las flores cubren toda la prenda,"Flores reconocibles, no un estampado abstracto","propuesta, falta OK del grupo"
+pearl-necklace-fw2025,Tu collar,0,Perlas blancas o color crema,Collar largo o de varias vueltas,Perlas grandes o muchas: son protagonistas,"propuesta, falta OK del grupo"
+pencil-skirt-fw2025,Tu pollera,0,"Tiro alto, a la cintura",Ajustada en cadera y muslos,"Recta hasta el ruedo, sin vuelo","propuesta, falta OK del grupo"
+neon-dress-fw2025,Tu vestido,0,"Color flúor o ácido: verde lima, amarillo, rosa o naranja",Ese color cubre casi todo el vestido,"Color liso, sin estampado","propuesta, falta OK del grupo"
+polka-dot-fw2025,Tu prenda,0,Estampado de lunares,Los lunares cubren toda la prenda,Lunares de un color sobre fondo de otro,"propuesta, falta OK del grupo"
+jogging-pants-fw2025,Tu pantalón,0,Cintura con elástico o cordón,"Se cierra en el tobillo, con puño o elástico","Tela suave o deportiva, tipo frisa o punto","propuesta, falta OK del grupo"

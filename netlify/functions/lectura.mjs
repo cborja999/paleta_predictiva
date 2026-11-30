@@ -177,6 +177,8 @@ export function revisarFoto(salida, generico = false) {
   [1, 2, 3].forEach(n => {
     const x = r.find(y => y && y.n === n);
     if (!x) { problemas.push(`falta el rasgo ${n}`); return; }
+    if (typeof x.veo !== "string" || !x.veo.trim()) problemas.push(`falta qué se ve en la foto para el rasgo ${n} ("veo")`);
+    else if (x.veo.length > 240) problemas.push(`el "veo" del rasgo ${n} es muy largo`);
     if (typeof x.cumple !== "boolean") problemas.push(`el rasgo ${n} no dice si cumple (true o false)`);
     if (typeof x.por_que !== "string" || !x.por_que.trim()) problemas.push(`falta el por qué del rasgo ${n}`);
     else if (x.por_que.length > 220) problemas.push(`el por qué del rasgo ${n} es muy largo`);
@@ -197,7 +199,7 @@ async function compararFoto(key, modelo, t, imagen, idioma, extra) {
       method: "POST", signal: ctrl.signal,
       headers: { authorization: `Bearer ${key}`, "content-type": "application/json" },
       body: JSON.stringify({
-        model: modelo, temperature: 0.2, max_completion_tokens: 900, response_format: { type: "json_object" },
+        model: modelo, temperature: 0, max_completion_tokens: 1200, response_format: { type: "json_object" },
         messages: [{ role: "system", content: SYSTEM_PROMPT_FOTO + (idioma === "en" ? IDIOMA_EN_FOTO : "") },
           { role: "user", content: [{ type: "text", text: JSON.stringify(contexto) + (extra ? "\n\n" + extra : "") },
             { type: "image_url", image_url: { url: imagen } }] }],

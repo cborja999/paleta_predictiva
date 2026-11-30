@@ -887,8 +887,8 @@ label.pf-foto input{position:absolute;width:1px;height:1px;opacity:0}
   </footer>
 </div>
 
-<script src="datos.js?v=5466fafd79"></script>
-<script src="en.js?v=56767480dc"></script>
+<script src="datos.js?v=5872721555"></script>
+<script src="en.js?v=17b493acbb"></script>
 <script>
 (function(){
   "use strict";
@@ -1552,9 +1552,9 @@ function curvita(t){
   function bloqueFoto(t){
     if (!t.foto) return '';
     return '<section class="pf" id="pf" aria-labelledby="pf-t"><div class="pf-cab"><h2 id="pf-t">' + preguntaFoto(t) + '</h2><span class="tag ia">Comparación hecha por IA</span></div>' +
-      '<p class="pf-baja">Subí una foto de tu prenda y la IA la compara con la pasarela, rasgo por rasgo.</p>' +
+      '<p class="pf-baja">Subí una foto de tu prenda y la IA se fija si tiene los 3 rasgos de la pasarela.</p>' +
       '<div id="pf-cuerpo">' + pfInicio(t) + '</div>' +
-      '<p class="pf-pie"><span>Entra con 3 de 3 rasgos, está cerca con 2 y no entra con 0 o 1.</span><span>Lo que no cambia con tu foto: ' + sello(t) + ' · apostar <b>' + APUESTA[t.apuesta].toLowerCase() + '</b> <span class="tag">Calculado</span></span><span>La foto va a la IA (vía Groq) y no se guarda.</span></p></section>';
+      '<p class="pf-pie"><span>Entra con 3 de 3 rasgos, está cerca con 2 y no entra con 0 o 1.</span><span>Lo que no cambia con tu foto: ' + sello(t) + ' · apostar <b>' + L({baja:'poco', media:'moderadamente', alta:'fuerte'}[t.apuesta], {baja:'small', media:'moderately', alta:'strong'}[t.apuesta]) + '</b> <span class="tag">Calculado</span></span><span>La foto va a la IA (vía Groq) y no se guarda.</span></p></section>';
   }
   function pfPasarela(t){ return '<figure class="pf-foto">' + img(t, 1) + '<figcaption>Pasarela</figcaption></figure>'; }
   function pfLista(t, j){

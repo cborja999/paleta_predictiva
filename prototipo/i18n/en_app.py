@@ -417,7 +417,7 @@ T.update({
 "Para ver qué hacer con esta tendencia en tu marca, entrá con tu marca acá.": "To see what to do with this trend in your brand, enter with your brand here.",
 "Entrar con mi marca ": "Enter with my brand ", "Sin usuario ni contraseña: alcanza con el rubro de tu marca. Se guarda solo en este navegador.": "No username or password: your brand's category is enough. It's saved only in this browser.",
 "Seleccionada": "Picked", "para vos": "for you", "Seleccionada para vos, según el rubro de tu perfil": "Picked for you, based on your profile's category",
-"Subí una foto de tu prenda y la IA la compara con la pasarela, rasgo por rasgo.": "Upload a photo of your piece and the AI compares it with the runway, trait by trait.",
+"Subí una foto de tu prenda y la IA se fija si tiene los 3 rasgos de la pasarela.": "Upload a photo of your piece and the AI checks whether it has the runway's 3 traits.",
 "Subí la foto de tu prenda": "Upload a photo of your piece", "Sacala o elegila de la galería": "Take it or choose it from your gallery",
 "Entra con 3 de 3 rasgos, está cerca con 2 y no entra con 0 o 1.": "It fits with 3 of 3 traits, it's close with 2 and it doesn't fit with 0 or 1.",
 "Lo que no cambia con tu foto: ": "What doesn't change with your photo: ", " · apostar ": " · bet ",

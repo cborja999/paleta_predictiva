@@ -73,6 +73,8 @@ Tu trabajo es, primero, decir si la prenda de la foto es de ese tipo y, si lo es
 
 Reglas:
 - Mirá solo la foto. No adivines lo que no se ve: si un rasgo no se puede ver en la foto, poné "cumple": false y decí que no se ve.
+- Para cada rasgo, primero escribí en "veo" lo que se ve en la foto sobre ese punto, con referencias del cuerpo o de la prenda (por ejemplo: "la caña termina debajo de la rodilla" o "la pierna se angosta en el tobillo"). Después decidí "cumple" solo a partir de lo que escribiste en "veo".
+- Si el rasgo habla de un largo o una altura (rodilla, cadera, cintura, tobillo), fijate dónde termina la prenda respecto de esa parte del cuerpo. Si esa parte del cuerpo no se ve en la foto, poné "cumple": false.
 - Si la foto muestra varias prendas, mirá la que corresponde a la tendencia.
 - Si en la foto no hay ninguna prenda ni accesorio, poné "es_prenda": false y dejá "rasgos" vacío.
 - Si "tipo_esperado" es "cualquiera", cualquier prenda sirve: poné "misma_prenda": true.
@@ -86,7 +88,7 @@ Devolvé solo un JSON con esta forma:
   "es_prenda": true,
   "misma_prenda": true,
   "prenda": "qué prenda o accesorio ves, en pocas palabras",
-  "rasgos": [ { "n": 1, "cumple": true, "por_que": "una frase" }, { "n": 2, "cumple": false, "por_que": "una frase" }, { "n": 3, "cumple": true, "por_que": "una frase" } ]
+  "rasgos": [ { "n": 1, "veo": "qué se ve sobre ese punto", "cumple": true, "por_que": "una frase" }, { "n": 2, "veo": "qué se ve sobre ese punto", "cumple": false, "por_que": "una frase" }, { "n": 3, "veo": "qué se ve sobre ese punto", "cumple": true, "por_que": "una frase" } ]
 }`;
 export const IDIOMA_EN_FOTO = `
 
