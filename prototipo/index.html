@@ -445,9 +445,15 @@ details.envio pre,.prompt pre{white-space:pre-wrap;word-break:break-word;font-fa
 .lt-portada-foto img{width:100%;height:100%;object-fit:cover;object-position:50% 18%}
 .pie-foto{position:absolute;left:0;right:0;bottom:0;padding:10px 14px;background:rgba(255,255,255,.78);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:#111;font-size:14px;letter-spacing:.06em;text-transform:uppercase;line-height:1.2}
 .pie-foto b{font-weight:700}
-.sticker{position:absolute;z-index:3;top:14px;right:14px;width:108px;height:108px;padding:8px;border-radius:50%;background:var(--blanco);color:var(--tinta);border:1.5px solid var(--tinta);display:flex;align-items:center;justify-content:center;text-align:center;font-size:10.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;line-height:1.25;transform:rotate(-10deg);pointer-events:none}
-.lt-col-foto .sticker{width:82px;height:82px;padding:6px;font-size:8.5px;top:8px;right:8px}
-@media (max-width:760px){.sticker{width:88px;height:88px;font-size:9px}}
+.sticker{position:absolute;z-index:3;top:12px;right:12px;width:112px;height:112px;pointer-events:none}
+.sticker svg{width:100%;height:100%;display:block;animation:gira 22s linear infinite}
+.sticker circle{fill:var(--azul)}
+.sticker .st-txt{fill:#fff;font-size:10px;font-weight:700}
+.sticker .st-mid{fill:#f3c9a9;font-size:26px}
+@keyframes gira{to{transform:rotate(360deg)}}
+.sticker svg{transform-origin:50% 50%}
+.lt-col-foto .sticker{width:84px;height:84px;top:6px;right:6px}
+@media (max-width:760px){.sticker{width:90px;height:90px}}
 .lt-panel{color:#fff;padding:22px clamp(20px,4vw,64px) 34px;display:flex;flex-direction:column}
 .lt-panel-top{display:flex;flex-wrap:wrap;gap:8px 40px;align-items:center;font-size:12px;letter-spacing:.08em;text-transform:uppercase;padding-bottom:12px;border-bottom:1px solid rgba(255,255,255,.55)}
 .lt-panel-top .sel-anio{margin-left:auto}
@@ -731,6 +737,20 @@ details.envio pre,.prompt pre{white-space:pre-wrap;word-break:break-word;font-fa
 
 /* ---------- Perfil de la marca ---------- */
 .perfil{display:grid;grid-template-columns:1fr 380px;gap:48px;margin-top:30px;align-items:start}
+/* Perfil como frase para completar */
+.frase-perfil{margin-top:clamp(24px,4vh,44px);max-width:1100px}
+.frase-perfil .frase{font-size:clamp(26px,3.4vw,48px);line-height:1.75;font-weight:400;letter-spacing:-.01em}
+.hueco{font:inherit;font-weight:700;color:var(--tinta);background:transparent;border:0;border-bottom:2px solid var(--tinta);border-radius:0;padding:0 2px;margin:0 2px;field-sizing:content;min-width:4ch;max-width:100%;appearance:none;-webkit-appearance:none;cursor:pointer}
+input.hueco{cursor:text}
+.hueco::placeholder{color:#b9b8b3;font-weight:400}
+select.hueco{padding-right:22px;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);background-position:right 8px center,right 2px center;background-size:6px 6px;background-repeat:no-repeat}
+select.hueco.vacio{color:#b9b8b3;font-weight:400}
+select.hueco option{color:var(--tinta);font-size:16px;font-weight:400}
+.hueco:focus{outline:none;border-bottom-color:var(--azul);background:var(--crema)}
+.hueco[aria-invalid="true"]{border-bottom-color:var(--r)}
+.frase-perfil .error{color:var(--r);font-weight:500;font-size:15px;min-height:1.4em;margin-top:6px}
+.frase-perfil .acciones-perfil{margin-top:18px}
+.perfil-nota{font-size:14px;color:var(--gris);font-weight:400;margin-top:18px;max-width:70ch}
 @media (max-width:1000px){.perfil{grid-template-columns:1fr;gap:28px}}
 .form-perfil{display:grid;grid-template-columns:1fr 1fr;gap:22px 24px}
 @media (max-width:700px){.form-perfil{grid-template-columns:1fr}}
@@ -846,7 +866,7 @@ label.pf-foto input{position:absolute;width:1px;height:1px;opacity:0}
     <div class="home-acciones" id="home-acciones"><a class="boton-home" href="#perfil">Creá el perfil de tu marca</a><a class="caps link-ant" href="#temporadas">Ver sin perfil</a></div>
   </div>
   <div class="home-paleta" id="home-paleta" role="img" aria-label="Los colores de la pasarela, cada uno del ancho de cuánto se vio"></div>
-  <div class="home-pie caps"><span id="home-paleta-pie">La paleta de la pasarela: cada franja es un color, del ancho de cuánto se vio</span><a href="#temporadas">Entrar →</a></div>
+  <div class="home-pie caps"><span></span><a href="#temporadas">Entrar →</a></div>
 </section>
 
 <div id="app" class="oculto">
@@ -868,7 +888,7 @@ label.pf-foto input{position:absolute;width:1px;height:1px;opacity:0}
 </div>
 
 <script src="datos.js?v=5466fafd79"></script>
-<script src="en.js?v=cae007ac1e"></script>
+<script src="en.js?v=56767480dc"></script>
 <script>
 (function(){
   "use strict";
@@ -979,7 +999,11 @@ label.pf-foto input{position:absolute;width:1px;height:1px;opacity:0}
       function ola(){ ls.forEach(function(l, i){ setTimeout(function(){ l.classList.add('pinta'); }, i * 18); setTimeout(function(){ l.classList.remove('pinta'); }, 1400 + i * 18); }); }
       q.addEventListener('touchstart', ola, {passive: true});
       if (!quieto && 'IntersectionObserver' in window){
-        var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting && !document.hidden){ io.disconnect(); ola(); } }); }, {threshold: .8});
+        // Cada vez que la cita vuelve a aparecer en pantalla, se pinta de nuevo
+        var io = new IntersectionObserver(function(es){ es.forEach(function(e){
+          if (e.isIntersecting && !document.hidden && !q._vista){ q._vista = true; ola(); }
+          else if (!e.isIntersecting) q._vista = false;
+        }); }, {threshold: .6});
         io.observe(q);
       }
     });
@@ -1004,8 +1028,6 @@ label.pf-foto input{position:absolute;width:1px;height:1px;opacity:0}
       });
     }, {passive:true});
   })();
-  $('home-paleta-pie').innerHTML = 'La paleta de la pasarela, ' + temps(D.colores_meta.recientes).replace(/, .* (y|and) /, L(' a ', ' to ')) +
-    '<span class="solo-compu">: cada franja es un color, del ancho de cuánto se vio</span>';
   $('home-paleta').innerHTML = D.colores.slice().sort(function(a, b){ return b.reciente - a.reciente; }).map(function(c, i){
     return '<span style="flex:' + c.reciente + ';background:' + c.hex + ';animation-delay:' + (i * 0.06) + 's" title="' + c.nombre + ' · ' + num(c.reciente, 1) + '% de los looks"></span>';
   }).join('');
@@ -1149,7 +1171,14 @@ function curvita(t){
       '<span class="bajo" style="margin-top:14px">La nombró <a href="' + v.url_fuente + '" target="_blank" rel="noopener">' + v.medio + '</a>, como “' + esc(v.tendencia_fuente) + '”</span></div></div>';
   }
   // Sticker sobre la foto de las tendencias de tu rubro (según tu perfil): además de aparecer primero, se marcan
-  function sticker(t){ return deMiRubro(t) ? '<span class="sticker" aria-label="Seleccionada para vos, según el rubro de tu perfil">Seleccionada<br>para vos</span>' : ''; }
+  function sticker(t){
+    if (!deMiRubro(t)) return '';
+    var id = 'st-' + t.id + '-' + (sticker.n = (sticker.n || 0) + 1);
+    return '<span class="sticker" role="img" aria-label="Seleccionada para vos, según el rubro de tu perfil"><svg viewBox="0 0 100 100" aria-hidden="true">' +
+      '<defs><path id="' + id + '" d="M50,50 m-36,0 a36,36 0 1,1 72,0 a36,36 0 1,1 -72,0"/></defs><circle cx="50" cy="50" r="49"/>' +
+      '<text class="st-txt"><textPath href="#' + id + '" textLength="224" lengthAdjust="spacing">SELECCIONADA PARA VOS · TU RUBRO ·</textPath></text>' +
+      '<text class="st-mid" x="50" y="50" text-anchor="middle" dominant-baseline="central">✦</text></svg></span>';
+  }
   function deMiRubro(t){ var r = rubroPerfil(); return !!r && (t.rubro === r || (r === 'accesorios' && t.rubro === 'todo')); }
   // Con perfil, las de su rubro van primero (sin esconder las demás)
   function visibles(){ var l = deTemporada(estado.temporada); return l.filter(deMiRubro).concat(l.filter(function(t){ return !deMiRubro(t); })); }
@@ -1672,34 +1701,37 @@ function curvita(t){
   var RUBROS_PERFIL = [['', 'Elegí el rubro'], ['vestidos', 'Vestidos'], ['polleras', 'Polleras'], ['pantalones', 'Pantalones'], ['abrigos', 'Abrigos y tejidos'], ['accesorios', 'Accesorios y estampados'], ['varios', 'Varios rubros']];
   function nombreRubro(r){ var x = RUBROS_PERFIL.filter(function(o){ return o[0] === r; })[0]; return x ? x[1] : ''; }
   function opciones(lista, valor){ return lista.map(function(o){ return '<option value="' + o[0] + '"' + (o[0] === valor ? ' selected' : '') + '>' + o[1] + '</option>'; }).join(''); }
+  // El perfil como una frase para completar (no un formulario): los campos van dentro del texto
   function pantallaPerfil(){
     var p = perfil() || {};
+    function op(lista, valor, vacio){ return lista.map(function(o){ return '<option value="' + o[0] + '"' + (o[0] === valor ? ' selected' : '') + '>' + (o[0] ? o[1] : vacio) + '</option>'; }).join(''); }
+    var RUB = [['', ''], ['vestidos', L('vestidos', 'dresses')], ['polleras', L('polleras', 'skirts')], ['pantalones', L('pantalones', 'pants')], ['abrigos', L('abrigos y tejidos', 'coats and knits')], ['accesorios', L('accesorios y estampados', 'accessories and prints')], ['varios', L('varios rubros', 'several categories')]];
+    var PRE = [['', ''], ['accesible', L('accesibles', 'affordable')], ['medio', L('medios', 'mid-range')], ['alto', L('altos', 'premium')]];
+    var CAN = [['', ''], ['online', L('online e Instagram', 'online and on Instagram')], ['local', L('en local propio', 'in our own store')], ['mayorista', L('por mayor', 'wholesale')], ['mixto', L('en varios canales', 'through several channels')]];
+    function campo(id, valor, ph, max, etiqueta){ return '<input id="' + id + '" class="hueco" maxlength="' + max + '" value="' + esc(valor || '') + '" placeholder="' + esc(ph) + '" aria-label="' + esc(etiqueta) + '" data-no-tr>'; }
+    function lista(id, l, valor, vacio, etiqueta, extra){ return '<select id="' + id + '" class="hueco' + (valor ? '' : ' vacio') + '" aria-label="' + esc(etiqueta) + '"' + (extra || '') + ' data-no-tr>' + op(l, valor, vacio) + '</select>'; }
     return '<div class="pantalla"><div class="wrap">' +
-      '<div class="cabeza"><p class="kicker">Tu marca / perfil</p><h1 class="titulo titulo-foco" tabindex="-1">' + (perfil() ? 'Editá tu perfil' : 'Creá el perfil de tu marca') + '</h1></div>' +
-      '<p class="bajada">Con tu rubro ordenamos las tendencias para vos, y la IA usa el perfil para que sus sugerencias hablen de tu marca. Lleva un minuto. Solo el rubro es obligatorio.</p>' +
-      '<div class="perfil"><form class="form-perfil" id="form-perfil" novalidate>' +
-        '<label>Nombre de la marca <small>Opcional</small><input id="p-nombre" maxlength="60" autocomplete="organization" value="' + esc(p.nombre || '') + '" placeholder="Ej.: Lúa"></label>' +
-        '<label><span>Rubro <span class="obligatorio" aria-hidden="true">*</span><span class="sr">(obligatorio)</span></span><select id="p-rubro" required aria-describedby="p-error">' + opciones(RUBROS_PERFIL, p.rubro || '') + '</select><span class="error" id="p-error" aria-live="polite"></span></label>' +
-        '<label class="ancho">Qué vende <small>Opcional · en una línea</small><textarea id="p-vende" maxlength="140" placeholder="Ej.: vestidos de lino y básicos de algodón">' + esc(p.vende || '') + '</textarea></label>' +
-        '<label>Público <small>Opcional</small><input id="p-publico" maxlength="80" value="' + esc(p.publico || '') + '" placeholder="Ej.: mujeres de 25 a 40"></label>' +
-        '<label>Rango de precio <small>Opcional</small><select id="p-precio">' + opciones(PRECIOS, p.precio || '') + '</select></label>' +
-        '<label>Canal de venta <small>Opcional</small><select id="p-canal">' + opciones(CANALES, p.canal || '') + '</select></label>' +
-        '<div class="acciones-perfil"><button class="boton flecha" type="submit">Guardar y ver la temporada </button>' +
-          (perfil() ? '<button class="boton peligro" type="button" id="p-borrar">Borrar el perfil</button>' : '<a class="link" href="#temporadas">Seguir sin perfil →</a>') + '</div>' +
-      '</form>' +
-      '<aside class="aviso-privado" aria-label="Qué pasa con tus datos"><h2>Qué pasa con tus datos</h2>' +
-        '<ul><li>El perfil se guarda <b>solo en este navegador</b>. No hay cuentas ni contraseñas.</li>' +
-        '<li>Cuando la IA arma una sugerencia, <b>le mandamos el perfil</b> (vía Groq) para personalizarla. No lo guardamos en ningún servidor.</li>' +
-        '<li>No pongas datos personales: alcanza con describir la marca.</li>' +
-        '<li>Lo podés editar o borrar cuando quieras desde el botón de arriba a la derecha.</li></ul></aside></div>' +
-      '</div></div>';
+      '<div class="cabeza"><p class="kicker">' + L('Tu marca', 'Your brand') + '</p><h1 class="titulo titulo-foco" tabindex="-1">' + (perfil() ? L('Tu marca, en una frase', 'Your brand, in one sentence') : L('Contanos de tu marca', 'Tell us about your brand')) + '</h1></div>' +
+      '<form class="frase-perfil" id="form-perfil" novalidate><p class="frase">' +
+        L('Somos ', 'We are ') + campo('p-nombre', p.nombre, L('tu marca', 'your brand'), 60, L('Nombre de la marca (opcional)', 'Brand name (optional)')) +
+        L(', una marca de ', ', a brand of ') + lista('p-rubro', RUB, p.rubro, L('elegí el rubro', 'choose the category'), L('Rubro (obligatorio)', 'Category (required)'), ' required aria-describedby="p-error"') + '. ' +
+        L('Vendemos ', 'We sell ') + campo('p-vende', p.vende, L('vestidos de lino y básicos', 'linen dresses and basics'), 140, L('Qué vende (opcional)', 'What it sells (optional)')) +
+        L(' para ', ' for ') + campo('p-publico', p.publico, L('mujeres de 25 a 40', 'women aged 25 to 40'), 80, L('Público (opcional)', 'Audience (optional)')) +
+        L(', con precios ', ', at ') + lista('p-precio', PRE, p.precio, '…', L('Rango de precio (opcional)', 'Price range (optional)')) + L('', ' prices') +
+        L(', y vendemos ', ', and we sell ') + lista('p-canal', CAN, p.canal, '…', L('Canal de venta (opcional)', 'Sales channel (optional)')) + '.</p>' +
+        '<p class="error" id="p-error" aria-live="polite"></p>' +
+        '<div class="acciones-perfil"><button class="boton flecha" type="submit">' + L('Listo, ver las tendencias ', 'Done, see the trends ') + '</button>' +
+          (perfil() ? '<button class="boton peligro" type="button" id="p-borrar">' + L('Borrar el perfil', 'Delete profile') + '</button>' : '<a class="link" href="#temporadas">' + L('Seguir sin perfil →', 'Continue without a profile →') + '</a>') + '</div>' +
+        '<p class="perfil-nota">' + L('Solo el rubro es obligatorio. Se guarda solo en este navegador, sin cuentas ni contraseñas; se lo mandamos a la IA (vía Groq) solo para personalizar sus sugerencias.', 'Only the category is required. It\'s saved only in this browser, with no accounts or passwords; we send it to the AI (via Groq) only to personalize its suggestions.') + '</p>' +
+      '</form></div></div>';
   }
   function conectarPerfil(){
     var f = $('form-perfil'); if (!f) return;
+    f.querySelectorAll('select.hueco').forEach(function(x){ x.addEventListener('change', function(){ x.classList.toggle('vacio', !x.value); if (x.id === 'p-rubro' && x.value){ $('p-error').textContent = ''; x.removeAttribute('aria-invalid'); } }); });
     f.addEventListener('submit', function(e){
       e.preventDefault();
       var rubro = $('p-rubro').value;
-      if (!rubro){ $('p-error').textContent = 'Elegí un rubro para seguir.'; $('p-rubro').setAttribute('aria-invalid', 'true'); $('p-rubro').focus(); return; }
+      if (!rubro){ $('p-error').textContent = L('Elegí el rubro de tu marca para seguir.', 'Choose your brand\'s category to continue.'); $('p-rubro').setAttribute('aria-invalid', 'true'); $('p-rubro').focus(); return; }
       function v(id){ return $(id).value.replace(/\s+/g, ' ').trim(); }
       var ok = guardarPerfil({nombre: v('p-nombre'), rubro: rubro, vende: v('p-vende'), publico: v('p-publico'), precio: $('p-precio').value, canal: $('p-canal').value, guardado: new Date().toISOString().slice(0, 10)});
       borrarCacheIA();
