@@ -65,6 +65,30 @@ button:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 .l{transition:color .45s ease}
 .l.pinta{color:var(--c)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* Compu: pantalla completa, la foto entera a la izquierda y el juego a la derecha */
+@media (min-width:900px) and (min-height:560px){
+  body{background:var(--bg)}
+  .app{--cab:53px;max-width:none;height:100vh;min-height:0;padding:0;overflow:hidden;display:grid;
+    grid-template-columns:min(calc((100vh - var(--cab)) * .667),50vw) minmax(0,1fr);
+    grid-template-rows:var(--cab) auto auto auto auto auto auto 1fr auto auto;column-gap:clamp(32px,5vw,80px)}
+  header{grid-column:1/-1;grid-row:1;padding:0 28px;justify-content:center}
+  .carrusel,.slide{display:contents}
+  .slide:not(.activa){display:none}
+  .marco{grid-column:1;grid-row:2/-1;height:100%;background:#eee}
+  .marco img{height:100%;aspect-ratio:auto;object-position:center top}
+  h1,.baja,.marcador,.prenda,.opc,.cara,.ctrl,.reini{grid-column:2;margin-left:0;margin-right:clamp(28px,5vw,80px);max-width:620px}
+  h1{grid-row:2;margin-top:clamp(28px,6vh,64px);font-size:clamp(40px,4.4vw,64px)}
+  .baja{grid-row:3;font-size:17px;margin-top:12px}
+  .marcador{grid-row:4;margin-top:clamp(20px,4vh,40px);padding-bottom:12px;border-bottom:1px solid var(--line);font-size:15px}
+  .prenda{grid-row:5;margin:clamp(20px,4vh,40px) 0 0;font-size:clamp(18px,1.6vw,22px)}
+  .opc{grid-row:6;margin-top:18px;gap:10px}
+  .opc button{height:clamp(56px,8vh,72px);font-size:clamp(16px,1.4vw,19px)}
+  .opc button:not(:disabled):hover{background:var(--navy);color:#fff}
+  .cara{grid-row:7;margin-top:18px;justify-content:flex-start}
+  .ctrl{grid-row:9;margin-top:0;margin-bottom:8px}
+  .reini{grid-row:10;margin-bottom:clamp(20px,4vh,36px)}
+  .rv-marca{font-size:clamp(34px,3.4vw,48px)}
+}
 @media (prefers-reduced-motion:no-preference){
   .carrusel{scroll-behavior:smooth}
   .sello,.cara{animation:pop .28s ease-out}
@@ -152,6 +176,7 @@ document.getElementById('volver').addEventListener('click', function(e){ if (doc
     $('cuenta').textContent = (actual + 1) + ' / ' + LOOKS.length;
     $('puntos').innerHTML = LOOKS.map((_, k) => '<span class="' + (resp[k] === true ? 'ok' : resp[k] === false ? 'no' : k === actual ? 'ac' : '') + '"></span>').join('');
     $('ant').disabled = actual === 0; $('sig').disabled = actual >= LOOKS.length - 1;
+    [...car.children].forEach((s, k) => s.classList.toggle('activa', k === actual));
   };
 
   const armar = () => {
@@ -195,7 +220,10 @@ document.getElementById('volver').addEventListener('click', function(e){ if (doc
   const ir = (k) => { k = Math.max(0, Math.min(LOOKS.length - 1, k)); const s = car.children[k]; if (s) car.scrollTo({ left: s.offsetLeft - car.offsetLeft }); actual = k; marcador(); };
   $('ant').addEventListener('click', () => ir(actual - 1));
   $('sig').addEventListener('click', () => ir(actual + 1));
-  car.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') { e.preventDefault(); ir(actual + 1); } if (e.key === 'ArrowLeft') { e.preventDefault(); ir(actual - 1); } });
+  // Flechas del teclado: en el carrusel (celular) o en cualquier parte de la página (compu)
+  document.addEventListener('keydown', (e) => { if (e.altKey || e.metaKey || e.ctrlKey) return; if (e.key === 'ArrowRight') { e.preventDefault(); ir(actual + 1); } if (e.key === 'ArrowLeft') { e.preventDefault(); ir(actual - 1); } });
+  // Al pasar de compu a celular (o al revés), el carrusel vuelve al look en el que estabas
+  addEventListener('resize', () => { const s = car.children[actual]; if (s && s.offsetParent) car.scrollLeft = s.offsetLeft - car.offsetLeft; });
   let t; car.addEventListener('scroll', () => { clearTimeout(t); t = setTimeout(() => { const k = Math.round(car.scrollLeft / car.clientWidth); if (k !== actual) { actual = k; marcador(); } }, 80); });
   $('reini').addEventListener('click', armar);
 
