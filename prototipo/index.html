@@ -877,8 +877,8 @@ label.pf-foto input{position:absolute;width:1px;height:1px;opacity:0}
       <nav class="menu" aria-label="Secciones">
         <a href="#temporadas" data-sec="temporadas">Temporadas</a>
         <a href="#brief/FW2025" data-sec="brief" id="menu-brief">Tu brief</a>
-        <a href="#racional" data-sec="racional">Racional</a>
         <a href="entrena.html">Entrená tu ojo</a>
+        <a href="#racional" data-sec="racional">Racional</a>
       </nav>
       <div class="cab-fin"><div class="idioma" role="group" aria-label="Idioma / Language"><button type="button" data-idioma="es" lang="es">ES</button><button type="button" data-idioma="en" lang="en">EN</button></div><a class="cab-der" id="cab-der" href="#perfil">Creá tu perfil</a></div>
     </div>
@@ -1350,11 +1350,6 @@ function curvita(t){
     function caja(t, d, cl){ return '<div class="esq-caja ' + (cl || '') + '"><b>' + t + '</b><span>' + d + '</span></div>'; }
     function repo(ruta, txt){ return '<a href="https://github.com/cborja999/paleta_predictiva/blob/main/' + ruta + '" target="_blank" rel="noopener">' + (txt || ruta) + '</a>'; }
     function barra(etiq, k, n, color, texto){ return '<div class="barra-fila"><span>' + etiq + '</span><div class="pista"><i style="left:0;width:' + (k / n * 100).toFixed(1) + '%;background:' + color + '"></i></div><b style="font-size:16px">' + texto + '</b></div>'; }
-    var ciclos = D.ciclos.map(function(c){
-      function b(k, n, cl){ return '<div class="barra ' + cl + '"><i style="width:' + (n ? k / n * 100 : 0) + '%"></i><span class="umbral"></span></div>'; }
-      return '<div class="ciclo"><span>' + c.ciclo.replace('-', ' → ') + '</span><div class="barras">' + b(c.sube_pasajeras, c.sube_n, 'sube') + b(c.cae_pasajeras, c.cae_n, 'cae') + '</div>' +
-        '<span class="n">' + c.sube_pasajeras + '/' + c.sube_n + '<br>' + c.cae_pasajeras + '/' + c.cae_n + '</span></div>';
-    }).join('');
     var nV = T.length, nQ = T.filter(function(t){ return t.veredicto === 'queda'; }).length, nR = nV - nQ;
     return '<div class="pantalla"><div class="wrap">' +
       '<div class="cabeza"><p class="kicker">Racional / por qué la herramienta es como es</p><h1 class="titulo titulo-foco" tabindex="-1">Racional</h1></div>' +
@@ -1387,7 +1382,6 @@ function curvita(t){
           '<li><b>Entrega 3:</b> lo que sí funcionó fue mirar las búsquedas el primer año después del desfile. Con tendencias nuevas de 2016 a 2018, que no habíamos usado para armar la idea, solo 1 de 17 fue pasajera. Descartamos que lo plano sea pasajero: las planas se quedaron 73% de las veces, no tan lejos del 88% de las que suben (122 tendencias de 2019 a 2023).</li>' +
           '<li><b>Entrega 4:</b> la misma hipótesis, con la app que la usa para la decisión de la marca.</li>' +
           '<li><b>Entrega final:</b> la misma hipótesis y los mismos veredictos. Sumamos "¿Tu prenda entra?" en todas las tendencias, "Entrená tu ojo", las citas de prensa y la app en inglés.</li></ol>' +
-        '<h3>Ciclo por ciclo</h3><div class="leyenda"><span>Ganaron búsquedas</span><span class="r">Perdieron búsquedas</span><span class="u">20%</span></div><div class="ciclos">' + ciclos + '</div>' +
         '<p class="rac-repo">Detalle: ' + repo('hipotesis.md') + '.</p></section>' +
 
       // 03
