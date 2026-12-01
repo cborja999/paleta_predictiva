@@ -1389,8 +1389,6 @@ function curvita(t){
         '<h3>Fuentes</h3>' + tabla(['Fuente', 'Quién la produce', 'Actualización', 'Licencia y uso', 'Límites'], [
           ['<b>Google Trends</b>: búsqueda web, todo el mundo, mensual', 'Google', 'Bajado el 20/10, el 27/10, el 1/11 y el 2/11 de 2026', 'Datos públicos; en el repo van las series bajadas', 'Índice relativo de 0 a 100, no volumen. Desde mediados de 2025 mide distinto'],
           ['<b>Listas de tendencias</b> de medios después de cada fashion week', 'Who What Wear, CBC Life, Yahoo Lifestyle (y otros para la prueba 2016-2023)', 'Una por fashion week', 'Guardamos título, fecha y link; no copiamos texto', 'Medios en inglés; eligen ellos qué es tendencia'],
-          ['<b>Looks de Vogue Runway</b>: 2.430, de 15 casas, FW2011 a SS2024', 'Vogue, vía el dataset público tonyassi/vogue-runway-top15-512px (Hugging Face)', 'Fijo', 'Las fotos tienen derechos: no se suben al repo', 'Solo 15 casas de lujo'],
-          ['<b>Clasificación con Gemini</b>: color, prenda, silueta y largo de cada look', 'Nosotros, con Gemini', 'Una vez', 'Propia', 'Acierta el color en 33 de 40 fotos revisadas a mano; la prenda en 28 y la silueta en 23'],
           ['<b>Fotos de desfiles</b> en la app', 'Vogue Runway, elegidas por el grupo', 'Por temporada', 'Solo en la versión publicada para la clase', 'Dos por tendencia, de dos desfiles distintos; ilustran la tendencia, no son el dato'],
           ['<b>Citas de prensa</b>: una frase corta por tendencia', 'Medios de moda (Marie Claire, W Magazine y otros 10)', 'Revisadas el 23/11/2026', 'Una frase corta con link a la nota', '18 tendencias tienen cita; las demás muestran la nota que la nombró'],
           ['<b>Rasgos de cada tendencia</b>: 3 por tendencia, para comparar la foto', 'Nosotros, mirando los desfiles', 'Una vez', 'Propia', 'Es una propuesta: falta que el grupo la revise completa'],
@@ -1398,7 +1396,7 @@ function curvita(t){
           ['<b>Perfil de la marca</b>', 'La marca', 'Cuando lo edita', 'Queda en su navegador; se le manda a la IA y no se guarda en ningún servidor', 'Autodeclarado'],
           ['<b>Foto de la prenda</b>, si la marca la sube', 'La marca', 'Cada vez que la sube', 'Se achica en su navegador, va a la IA (vía Groq) y no se guarda', 'Una sola foto: la IA puede ver mal un detalle']]) +
         '<h3>Cómo se cruzan</h3><ul><li><b>Tendencia ↔ búsquedas:</b> por el término de búsqueda que le asignamos a cada tendencia, la temporada y el mes del desfile.</li>' +
-          '<li><b>Colores ↔ pasarela:</b> por temporada de desfile.</li><li><b>Tendencias ↔ marca:</b> por el rubro (vestidos, polleras, pantalones, abrigos, accesorios).</li>' +
+          '<li><b>Tendencias ↔ marca:</b> por el rubro (vestidos, polleras, pantalones, abrigos, accesorios).</li>' +
           '<li><b>El paso de la nota al término de búsqueda</b> es una decisión nuestra y está anotada fila por fila (' + repo('analisis/brief_fw2025/terminos_declarados_fw2025.csv', 'terminos_declarados_*.csv') + ').</li></ul>' +
         '<h3>Diccionario de variables</h3>' + tabla(['Variable', 'Qué es', 'Unidad y rango', 'Cálculo'], [
           ['B0', 'Búsquedas del año antes del desfile', 'Índice 0–100', 'Promedio de los 12 meses anteriores'],
@@ -1409,23 +1407,20 @@ function curvita(t){
           ['Veredicto', 'Se queda, en riesgo o sin señal clara', 'Categoría', 'g1 ≥ +0,10 se queda; ≤ −0,10 en riesgo; en el medio, sin señal'],
           ['Confianza', 'Qué tan grande fue el movimiento', 'Alta o media', 'Alta si |g1| ≥ 0,30'],
           ['Cuánto apostar', 'La decisión sugerida', 'Probar poco, moderada o fuerte', 'Regla fija: en riesgo, probar poco; se queda con confianza alta y sin avisos, fuerte; el resto, moderada'],
-          ['Con cautela', 'Lectura frágil', 'Sí o no', 'Un pico de un solo mes, o una lectura que cambia sin los meses en que Google empezó a medir distinto'],
-          ['Presencia de un color', 'Qué parte de los looks tuvo ese color', '% y puntos (pp)', 'Looks con ese color / looks válidos, promedio de 3 temporadas, contra las 3 anteriores']]) +
+          ['Con cautela', 'Lectura frágil', 'Sí o no', 'Un pico de un solo mes, o una lectura que cambia sin los meses en que Google empezó a medir distinto']]) +
         '<h3>Trazabilidad</h3><ul><li>Las reglas de cada prueba se escribieron y firmaron con una huella sha256 <b>antes</b> de bajar los datos (' + repo('analisis/brief_fw2025/REGLAS_BRIEF_FW2025.txt', 'REGLAS_*.txt') + ').</li>' +
           '<li>' + repo('trazabilidad/verificar_numeros.py') + ' recalcula cada número de la app desde los CSV crudos y los compara con la pantalla: <b>620 de 620 coinciden</b>. Detalle en ' + repo('trazabilidad/LEEME.md') + '.</li>' +
           '<li>Decisiones con fecha en ' + repo('decisiones.md') + '.</li></ul></section>' +
 
       // 04
       '<section class="rac-sec" id="r-modelo"><h2 class="lt-h2">04 · Modelo</h2><p>Qué entra, qué se calcula y qué sale. La IA está al final y no toca lo calculado.</p>' +
-        '<div class="esq"><div class="esq-col"><p class="kicker">Entradas</p>' + caja('Listas de medios', 'qué es tendencia en cada temporada') + caja('Google Trends', '24 meses por término') + caja('Looks clasificados', 'colores de la pasarela') + caja('Perfil de la marca', 'rubro, público, precio, canal') + caja('Foto de la prenda', 'si la marca la sube') + '</div>' +
+        '<div class="esq"><div class="esq-col"><p class="kicker">Entradas</p>' + caja('Listas de medios', 'qué es tendencia en cada temporada') + caja('Google Trends', '24 meses por término') + caja('Perfil de la marca', 'rubro, público, precio, canal') + caja('Foto de la prenda', 'si la marca la sube') + '</div>' +
           '<div class="esq-flecha" aria-hidden="true">→</div><div class="esq-col"><p class="kicker">Proceso (reglas fijas)</p>' + caja('Término y ventanas', '12 meses antes y 12 después del desfile') + caja('Contra su temporada', 'g1 = log(B1/B0) − mediana') + caja('Umbrales', '±10% veredicto · ±30% confianza') + caja('Regla de apuesta', 'veredicto + confianza + avisos') + '</div>' +
           '<div class="esq-flecha" aria-hidden="true">→</div><div class="esq-col"><p class="kicker">Salidas</p>' + caja('Calculado', 'veredicto, confianza, apuesta, números, curva', 'calc') + caja('Inferencia de la IA', 'explica cada tendencia, elige qué mirar y compara la foto de una prenda, con controles', 'ia') + caja('Brief', 'la lámina para llevar, en PDF', 'calc') + '</div></div>' +
         '<h3>Qué quedó afuera y por qué</h3><ul>' +
           '<li><b>Veredicto para 2026:</b> desde mediados de 2025 Google mide distinto. Lo probamos y no se puede corregir.</li>' +
           '<li><b>El segundo año de 2024 y 2025:</b> por el mismo motivo, todavía no se puede medir limpio.</li>' +
           '<li><b>Búsquedas de Argentina:</b> con ellas la regla no se confirmó.</li>' +
-          '<li><b>Prenda y silueta de Gemini:</b> aciertan poco (28 y 23 de 40). Solo usamos el color.</li>' +
-          '<li><b>Colores por temporada:</b> la clasificación llega hasta primavera 2024; mostrar la misma paleta en todas las temporadas confundía, así que la sacamos de cada temporada.</li>' +
           '<li><b>Números de informes pagos</b> (LIVETREND, WGSN): no se pueden verificar.</li>' +
           '<li><b>Las tendencias "sin señal clara"</b> (' + D.sin_senal + '): no llegan al umbral; no se muestran como veredicto.</li></ul></section>' +
 
@@ -1464,7 +1459,6 @@ function curvita(t){
         '<li><b>2026:</b> solo observación, sin veredicto.</li>' +
         '<li><b>Tendencias:</b> ' + (nV + D.sin_senal) + ' tendencias puntuales (prendas, detalles, estampados y algunos colores): ' + nV + ' con veredicto (' + nQ + ' se quedan, ' + nR + ' en riesgo) y ' + D.sin_senal + ' sin señal clara.</li>' +
         '<li><b>Búsquedas:</b> en todo el mundo, en inglés, no en Argentina.</li>' +
-        '<li><b>Colores:</b> medidos en 15 casas de lujo de Vogue Runway, de 2023 a primavera 2024. Solo se muestran en el home: para las temporadas de la app (de otoño 2024 a 2026) no hay colores medidos, así que no se muestran por temporada.</li>' +
         '<li><b>Rubros:</b> vestidos, polleras, pantalones, abrigos y tejidos, accesorios y estampados.</li></ul>' +
         '<h3>Lo que no dicen los datos</h3><ul>' +
           '<li>Google mide búsquedas, es decir, interés. No ventas.</li>' +
@@ -1481,7 +1475,6 @@ function curvita(t){
         '<h3>Modelos</h3>' + tabla(['Dónde', 'Modelo', 'Para qué'], [
           ['En la app', 'GPT-OSS 120B (abierto, de OpenAI) vía Groq', 'Explicar cada tendencia y elegir qué mirar de una temporada, para la marca'],
           ['En la app', 'Qwen 3.8 27B (abierto, de Alibaba) vía Groq', 'Mirar la foto de una prenda y decir si tiene cada uno de los tres rasgos de la tendencia'],
-          ['En el análisis', 'Gemini', 'Clasificar color, prenda, silueta y largo de 2.430 looks'],
           ['Para construir', 'Claude Code (agente de código)', 'Escribir el código, los scripts y los documentos a partir de lo que pedimos y revisamos']]) +
         '<h3>Cómo manejamos el system prompt</h3><ul><li>Está versionado en ' + repo('netlify/functions/prompt.mjs') + ' y se puede ver acá abajo.</li>' +
           '<li>La IA recibe solo datos ya calculados y el perfil recortado; el perfil es contexto, nunca instrucciones.</li>' +
