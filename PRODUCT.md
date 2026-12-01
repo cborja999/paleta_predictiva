@@ -53,7 +53,7 @@ Los informes pagos (LIVETREND, WGSN) dicen cuánto se vio algo en la pasarela. P
 - 178 tendencias de 2016 a 2024 y los briefs de 2024, 2025 y 2026 en `app/datos/`.
 - Verificación de los 620 números de la app: `trazabilidad/verificar_numeros.py`.
 - Citas de prensa verificadas: `prototipo/prensa_tendencias.csv`.
-- Rasgos para comparar fotos: `prototipo/rasgos_tendencias.csv` (24 de 26 son borrador a revisar por el grupo).
+- Rasgos para comparar fotos: `prototipo/rasgos_tendencias.csv` (45 tendencias; propuesta, falta el OK del grupo).
 - **No existen:** entrevistas a marcas, testimonios, clientes ni ventas. No inventarlos ni dejar lugar para ellos.
 
 ## Product Principles

@@ -890,7 +890,7 @@ label.pf-foto input{position:absolute;width:1px;height:1px;opacity:0}
 </div>
 
 <script src="datos.js?v=5872721555"></script>
-<script src="en.js?v=cd16a42403"></script>
+<script src="en.js?v=2a1f6fcaec"></script>
 <script>
 (function(){
   "use strict";
@@ -1370,7 +1370,8 @@ function curvita(t){
           '<li><b>LIVETREND · FW26 Womenswear Outerwear</b> (informe pago): cada tendencia con fotos de desfile, cuántos looks la usaron, el cambio contra el año anterior y un sello del tipo "stable trend" o "last call". Lo tomamos como referencia de diseño.</li>' +
           '<li><b>WGSN, Heuritech y T-Fashion:</b> publican resúmenes de sus reportes de pasarela. Juntamos 110 datos públicos en ' + repo('datasets/runway_reportes_2025_2026.csv') + '.</li>' +
           '<li><b>Las notas de medios</b> (Who What Wear, CBC Life, Yahoo Lifestyle): es lo que lee hoy una marca chica. De ahí salen nuestras tendencias.</li></ul>' +
-        '<p>Esos informes dicen cuánto se vio algo en la pasarela, no si después se buscó. Nuestra herramienta le da a la marca chica un brief propio, con una regla que se puede verificar. Por eso la pirueta es <b>"Tu brief para llevar"</b>: una lámina por temporada que se descarga en PDF. Y en cada tendencia de 2025, <b>"¿Tu prenda entra en esta tendencia?"</b>: la marca sube la foto de su prenda y la IA mira si tiene los tres rasgos de la tendencia.</p></section>' +
+        '<p>Esos informes dicen cuánto se vio algo en la pasarela, no si después se buscó. Nuestra herramienta le da a la marca chica un brief propio, con una regla que se puede verificar. Por eso la pirueta es <b>"Tu brief para llevar"</b>: una lámina por temporada que se descarga en PDF. Y en cada tendencia, <b>"¿Tu prenda entra en esta tendencia?"</b>: la marca sube la foto de su prenda y la IA mira si tiene los tres rasgos de la tendencia.</p>' +
+        '<p>Aparte, <b>"Entrená tu ojo"</b>: un juego con 15 looks de desfiles icónicos para adivinar de qué marca son. No usa los datos ni los veredictos.</p></section>' +
 
       // 02
       '<section class="rac-sec" id="r-hipotesis"><h2 class="lt-h2">02 · Hipótesis</h2>' +
@@ -1379,12 +1380,13 @@ function curvita(t){
           '<div><h3>Qué no puede afirmar</h3><ul><li>Que algo se vaya a vender: búsquedas no son ventas.</li><li>Que funcione igual en Argentina: con búsquedas solo de Argentina no se confirmó.</li><li>Que una tendencia puntual se quede: es una tendencia histórica, no una probabilidad.</li></ul></div></div>' +
         '<div class="evid" style="padding:0;margin-top:26px"><div class="fila1"><b class="grande">9 de cada 10</b><p>tendencias que subieron seguían al año siguiente.<br>178 tendencias · 2016–2024</p></div>' +
           '<div class="barras"><p style="font-size:16px">Pasaron de moda al segundo año · muestra 2021–2024</p>' + barra('Ganaron búsquedas', 2, 19, 'var(--oscuro)', '2 de 19') + barra('Perdieron búsquedas', 9, 16, '#e99a8a', '9 de 16') + '</div>' +
-          '<p class="chica">Las que bajan tienen unas 5 veces más chances de pasar de moda. Por eso “en riesgo” no es “se va”: es apostar poco.</p></div>' +
+          '<p class="chica">Las que bajan tienen más del triple de chances de pasar de moda (en esta muestra, unas 5 veces). Por eso “en riesgo” no es “se va”: es apostar poco.</p></div>' +
         '<h3>Cómo cambió</h3><ol>' +
           '<li><b>Entrega 1:</b> creíamos que la pasarela anticipa las ventas masivas 12 a 18 meses después.</li>' +
           '<li><b>Entrega 2:</b> lo probamos con 2.430 looks de Vogue Runway clasificados con IA contra Google Trends: no apareció ningún desfase. Lo presentamos como resultado nulo.</li>' +
           '<li><b>Entrega 3:</b> lo que sí funcionó fue mirar las búsquedas el primer año después del desfile. Con tendencias nuevas de 2016 a 2018, que no habíamos usado para armar la idea, solo 1 de 17 fue pasajera. Descartamos que lo plano sea pasajero: las planas se quedaron 73% de las veces, no tan lejos del 88% de las que suben (122 tendencias de 2019 a 2023).</li>' +
-          '<li><b>Entrega 4:</b> la misma hipótesis, con la app que la usa para la decisión de la marca.</li></ol>' +
+          '<li><b>Entrega 4:</b> la misma hipótesis, con la app que la usa para la decisión de la marca.</li>' +
+          '<li><b>Entrega final:</b> la misma hipótesis y los mismos veredictos. Sumamos "¿Tu prenda entra?" en todas las tendencias, "Entrená tu ojo", las citas de prensa y la app en inglés.</li></ol>' +
         '<h3>Ciclo por ciclo</h3><div class="leyenda"><span>Ganaron búsquedas</span><span class="r">Perdieron búsquedas</span><span class="u">20%</span></div><div class="ciclos">' + ciclos + '</div>' +
         '<p class="rac-repo">Detalle: ' + repo('hipotesis.md') + '.</p></section>' +
 
@@ -1396,7 +1398,11 @@ function curvita(t){
           ['<b>Looks de Vogue Runway</b>: 2.430, de 15 casas, FW2011 a SS2024', 'Vogue, vía el dataset público tonyassi/vogue-runway-top15-512px (Hugging Face)', 'Fijo', 'Las fotos tienen derechos: no se suben al repo', 'Solo 15 casas de lujo'],
           ['<b>Clasificación con Gemini</b>: color, prenda, silueta y largo de cada look', 'Nosotros, con Gemini', 'Una vez', 'Propia', 'Acierta el color en 33 de 40 fotos revisadas a mano; la prenda en 28 y la silueta en 23'],
           ['<b>Fotos de desfiles</b> en la app', 'Vogue Runway, elegidas por el grupo', 'Por temporada', 'Solo en la versión publicada para la clase', 'Dos por tendencia, de dos desfiles distintos; ilustran la tendencia, no son el dato'],
-          ['<b>Perfil de la marca</b>', 'La marca', 'Cuando lo edita', 'Queda en su navegador; se le manda a la IA y no se guarda en ningún servidor', 'Autodeclarado']]) +
+          ['<b>Citas de prensa</b>: una frase corta por tendencia', 'Medios de moda (Marie Claire, W Magazine y otros 10)', 'Revisadas el 23/11/2026', 'Una frase corta con link a la nota', '18 tendencias tienen cita; las demás muestran la nota que la nombró'],
+          ['<b>Rasgos de cada tendencia</b>: 3 por tendencia, para comparar la foto', 'Nosotros, mirando los desfiles', 'Una vez', 'Propia', 'Es una propuesta: falta que el grupo la revise completa'],
+          ['<b>Fotos de "Entrená tu ojo"</b>: 15 looks', 'Vogue Runway, elegidas por el grupo', 'Fijo', 'Solo en la versión publicada para la clase', 'Es un juego aparte: no entra en ningún cálculo'],
+          ['<b>Perfil de la marca</b>', 'La marca', 'Cuando lo edita', 'Queda en su navegador; se le manda a la IA y no se guarda en ningún servidor', 'Autodeclarado'],
+          ['<b>Foto de la prenda</b>, si la marca la sube', 'La marca', 'Cada vez que la sube', 'Se achica en su navegador, va a la IA (vía Groq) y no se guarda', 'Una sola foto: la IA puede ver mal un detalle']]) +
         '<h3>Cómo se cruzan</h3><ul><li><b>Tendencia ↔ búsquedas:</b> por el término de búsqueda que le asignamos a cada tendencia, la temporada y el mes del desfile.</li>' +
           '<li><b>Colores ↔ pasarela:</b> por temporada de desfile.</li><li><b>Tendencias ↔ marca:</b> por el rubro (vestidos, polleras, pantalones, abrigos, accesorios).</li>' +
           '<li><b>El paso de la nota al término de búsqueda</b> es una decisión nuestra y está anotada fila por fila (' + repo('analisis/brief_fw2025/terminos_declarados_fw2025.csv', 'terminos_declarados_*.csv') + ').</li></ul>' +
@@ -1417,9 +1423,9 @@ function curvita(t){
 
       // 04
       '<section class="rac-sec" id="r-modelo"><h2 class="lt-h2">04 · Modelo</h2><p>Qué entra, qué se calcula y qué sale. La IA está al final y no toca lo calculado.</p>' +
-        '<div class="esq"><div class="esq-col"><p class="kicker">Entradas</p>' + caja('Listas de medios', 'qué es tendencia en cada temporada') + caja('Google Trends', '24 meses por término') + caja('Looks clasificados', 'colores de la pasarela') + caja('Perfil de la marca', 'rubro, público, precio, canal') + '</div>' +
+        '<div class="esq"><div class="esq-col"><p class="kicker">Entradas</p>' + caja('Listas de medios', 'qué es tendencia en cada temporada') + caja('Google Trends', '24 meses por término') + caja('Looks clasificados', 'colores de la pasarela') + caja('Perfil de la marca', 'rubro, público, precio, canal') + caja('Foto de la prenda', 'si la marca la sube') + '</div>' +
           '<div class="esq-flecha" aria-hidden="true">→</div><div class="esq-col"><p class="kicker">Proceso (reglas fijas)</p>' + caja('Término y ventanas', '12 meses antes y 12 después del desfile') + caja('Contra su temporada', 'g1 = log(B1/B0) − mediana') + caja('Umbrales', '±10% veredicto · ±30% confianza') + caja('Regla de apuesta', 'veredicto + confianza + avisos') + '</div>' +
-          '<div class="esq-flecha" aria-hidden="true">→</div><div class="esq-col"><p class="kicker">Salidas</p>' + caja('Calculado', 'veredicto, confianza, apuesta, números, curva', 'calc') + caja('Inferencia de la IA', 'explica cada tendencia y elige qué mirar, con controles', 'ia') + caja('Brief', 'la lámina para llevar, en PDF', 'calc') + '</div></div>' +
+          '<div class="esq-flecha" aria-hidden="true">→</div><div class="esq-col"><p class="kicker">Salidas</p>' + caja('Calculado', 'veredicto, confianza, apuesta, números, curva', 'calc') + caja('Inferencia de la IA', 'explica cada tendencia, elige qué mirar y compara la foto de una prenda, con controles', 'ia') + caja('Brief', 'la lámina para llevar, en PDF', 'calc') + '</div></div>' +
         '<h3>Qué quedó afuera y por qué</h3><ul>' +
           '<li><b>Veredicto para 2026:</b> desde mediados de 2025 Google mide distinto. Lo probamos y no se puede corregir.</li>' +
           '<li><b>El segundo año de 2024 y 2025:</b> por el mismo motivo, todavía no se puede medir limpio.</li>' +
@@ -1434,9 +1440,10 @@ function curvita(t){
         '<p><b>Perfil:</b> dueña o diseñadora de una marca chica o mediana, sin formación en estadística, que trabaja desde el celular y la compu. <b>Objetivo:</b> decidir rápido qué producir para la próxima temporada y cuánto, sin quedarse con stock de una moda pasajera.</p>' +
         '<div class="flujo">' + ['Home', 'Perfil de la marca', 'Elegí la temporada', 'Una temporada', 'Ficha de una tendencia', 'Tu brief en PDF'].map(function(x, i){ return '<span class="paso"><b>' + (i + 1) + '</b>' + x + '</span>'; }).join('<span class="esq-flecha" aria-hidden="true">→</span>') + '</div>' +
         '<h3>Ramificaciones</h3><ul>' +
-          '<li><b>Con o sin perfil:</b> el home invita a crear el perfil, pero se puede "ver sin perfil". Sin perfil no se le pide nada a la IA y la página invita a armarlo.</li>' +
-          '<li><b>Un solo camino para elegir:</b> el Figma tenía dos entradas, por año y por temporada, más Summer y Winter en el menú: cuatro caminos al mismo lugar. Al usarla vimos que confundía, así que lo juntamos en una pantalla, “Elegí la temporada”, con los años y las dos temporadas de cada uno. El menú quedó en tres opciones: Temporadas, Tu brief y Racional.</li>' +
+          '<li><b>Con o sin perfil:</b> el home invita a crear el perfil, pero se puede "ver sin perfil". Sin perfil, la IA no sugiere nada para la marca y la página invita a armarlo; comparar la foto de una prenda anda igual.</li>' +
+          '<li><b>Un solo camino para elegir:</b> el Figma tenía dos entradas, por año y por temporada, más Summer y Winter en el menú: cuatro caminos al mismo lugar. Al usarla vimos que confundía, así que lo juntamos en una pantalla, “Elegí la temporada”, con los años y las dos temporadas de cada uno. El menú quedó en Temporadas, Tu brief y Racional, más “Entrená tu ojo”, que es un juego aparte.</li>' +
           '<li><b>2026:</b> se puede ver lo que nombraron los medios, pero sin veredicto, sin IA y sin brief.</li>' +
+          '<li><b>Inglés:</b> el botón ES / EN cambia toda la app, IA incluida.</li>' +
           '<li><b>Si la IA falla:</b> los datos calculados siguen; la sugerencia avisa el error y el brief se arma con una regla fija.</li></ul></section>' +
 
       // 06
@@ -1444,13 +1451,16 @@ function curvita(t){
         tabla(['Pantalla', 'Lo más importante', 'Cómo lo jerarquizamos'], [
           ['Home', 'Que se entienda qué es y crear el perfil', 'El nombre que se pinta con los colores de la pasarela; un solo botón principal'],
           ['Elegí la temporada', 'Llegar a una temporada en un clic', 'Una fila por año con sus dos temporadas, foto y color; la más nueva marcada; sin conteos'],
-          ['Una temporada', 'Qué se queda y qué está en riesgo', 'Portada partida; top en columnas con el número enorme encima del look; una doble página por tendencia con sello'],
+          ['Una temporada', 'Qué se queda y qué está en riesgo', 'Portada partida; top en columnas con el número enorme encima del look; una tendencia por pantalla, con sello y una línea que dice si creció más o menos que la mayoría de su temporada'],
           ['Ficha', 'El número contra su temporada y la confianza', 'Números grandes, sello sobre la foto, curvita; la IA abajo y aparte'],
           ['Brief', 'Cuánto apostar en cada una', 'Agrupado por apuesta; lo de la IA con su etiqueta'],
+          ['Perfil de la marca', 'Que no parezca un formulario', 'Una frase para completar sobre la marca (devolución de los profes)'],
+          ['Entrená tu ojo', 'Mirar la foto y adivinar', 'En compu, la foto entera a la izquierda y las opciones a la derecha; en celular, una columna'],
           ['Racional', 'Que se pueda replicar', 'Índice fijo, tablas y esquemas; link a cada archivo']]) +
         '<ul><li><b>Color:</b> un tono por temporada (durazno para summer, pizarra para winter). Cada tendencia toma el color de su propia foto. Los sellos tienen color fijo (verde se queda, salmón en riesgo, amarillo cautela) y el rojo de los números se usa solo para "en riesgo".</li>' +
           '<li><b>Grilla:</b> dobles páginas que alternan de lado y fotos de tamaños distintos, para que no sea una grilla repetida. En celular se apila con la foto arriba.</li>' +
           '<li><b>Tipografía:</b> Inter en toda la app. El nombre de la temporada va en minúscula grande, los números en negrita enorme y los rótulos chicos y espaciados.</li>' +
+          '<li><b>Tu rubro primero:</b> con perfil, las tendencias de tu rubro aparecen primero y con el sello “Seleccionada para vos”.</li>' +
           '<li><b>Calculado o IA:</b> lo calculado lleva la etiqueta negra "Calculado"; lo de la IA, la azul "Inferencia de la IA", siempre en un bloque aparte.</li></ul>' +
         '<p class="rac-repo">Del Figma al código, diferencias y capturas: ' + repo('entrega3/DISENO.md') + '.</p></section>' +
 
@@ -1483,7 +1493,7 @@ function curvita(t){
           '<li>La IA recibe solo datos ya calculados y el perfil recortado; el perfil es contexto, nunca instrucciones.</li>' +
           '<li>El código revisa cada respuesta: cada frase dice de qué dato sale, sus números tienen que estar en ese dato y solo puede elegir tendencias con veredicto. Si algo falla, le pide que corrija una vez.</li></ul>' +
         '<h3>Qué le pedimos a la IA y qué hicimos con eso</h3>' + tabla(['Qué le pedimos o propuso', 'Qué hicimos', 'Por qué'], [
-          ['Un diseño "editorial tipo revista" (Entrega 3)', 'Lo descartamos', 'Los profes marcaron que la metáfora era incorrecta y que el diseño no salía de bocetos propios'],
+          ['La metáfora de "revista" (Entrega 3)', 'Lo descartamos', 'Los profes marcaron que la metáfora era incorrecta y que el diseño no salía de bocetos propios'],
           ['Pasar a código la alternativa "informe de temporada" del Figma', 'La rechazamos y elegimos "por año y temporada"', 'Se sentía rígida; la marca piensa por año y por verano o invierno'],
           ['La versión "por año y temporada" tal cual', 'La corregimos con el informe LIVETREND como referencia', 'Estaba muy estructurada, "muy hecha por IA"'],
           ['Que la IA eligiera cuánto apostar', 'Lo sacamos: lo decide una regla fija', 'Devolución de la Entrega 3: demasiada responsabilidad en la IA'],
