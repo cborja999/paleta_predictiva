@@ -167,7 +167,7 @@ document.getElementById('volver').addEventListener('click', function(e){ if (doc
   };
   letras($('titulo'), 'ENTRENÁ TU OJO', TONOS)(55, 1600);
   const car = $('carrusel');
-  let resp = [], actual = 0;
+  let resp = [], actual = 0, auto;
 
   const marcador = () => {
     const hechas = resp.filter((r) => r !== null);
@@ -180,7 +180,7 @@ document.getElementById('volver').addEventListener('click', function(e){ if (doc
   };
 
   const armar = () => {
-    resp = LOOKS.map(() => null); actual = 0;
+    clearTimeout(auto); resp = LOOKS.map(() => null); actual = 0;
     LOOKS.forEach((l) => { l.opciones = mezclar([l.marca].concat(mezclar(MARCAS.filter((m) => m !== l.marca)).slice(0, 3))); });
     car.innerHTML = LOOKS.map((l, k) =>
       '<article class="slide" data-k="' + k + '" aria-label="Look ' + (k + 1) + ' de ' + LOOKS.length + '">' +
@@ -215,6 +215,9 @@ document.getElementById('volver').addEventListener('click', function(e){ if (doc
     setTimeout(() => { olaM(70, 1500); olaT(30, 1500); }, 450);
     const cara = slide.querySelector('.cara'); cara.hidden = false; cara.innerHTML = bien ? FELIZ : TRISTE;
     marcador();
+    // Pasa sola al look siguiente después de mostrar la respuesta (si no te moviste antes)
+    clearTimeout(auto);
+    if (k < LOOKS.length - 1) auto = setTimeout(() => { if (actual === k) ir(k + 1); }, 2200);
   });
 
   const ir = (k) => { k = Math.max(0, Math.min(LOOKS.length - 1, k)); const s = car.children[k]; if (s) car.scrollTo({ left: s.offsetLeft - car.offsetLeft }); actual = k; marcador(); };
