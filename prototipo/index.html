@@ -526,6 +526,7 @@ details.envio pre,.prompt pre{white-space:pre-wrap;word-break:break-word;font-fa
 .prensa li.pr-gran q{font-size:clamp(22px,2.3vw,30px);line-height:1.18;font-weight:500;letter-spacing:-.015em;quotes:none}
 .prensa li.pr-gran .pr-de{font-size:13px;margin-top:14px;color:var(--tinta);text-transform:uppercase;letter-spacing:.08em}
 .prensa li.pr-gran .pr-de b{font-weight:700}
+.lt-porque{margin:10px 0 0;max-width:560px;font-size:14px;line-height:1.4;color:var(--gris,#5b605c)}
 .lt-sp-acc{display:flex;align-items:center;justify-content:space-between;gap:12px 20px;flex-wrap:wrap;margin-top:16px;max-width:600px}
 .lt-sp-acc .lt-sp-conf{margin:0}
 .lt-ver{display:flex;width:max-content;margin-top:14px;font-size:15px;padding:9px 16px;white-space:nowrap;transition:background .2s ease}
@@ -1172,6 +1173,11 @@ function curvita(t){
       '<span class="bajo" style="margin-top:14px">La nombró <a href="' + v.url_fuente + '" target="_blank" rel="noopener">' + v.medio + '</a>, como “' + esc(v.tendencia_fuente) + '”</span></div></div>';
   }
   // Sticker sobre la foto de las tendencias de tu rubro (según tu perfil): además de aparecer primero, se marcan
+  // Una línea que aclara de dónde salen los dos porcentajes
+  function porque(t){
+    var mas = t.g1 > 0;
+    return '<p class="lt-porque">' + L('Sus búsquedas cambiaron ', 'Its searches changed ') + pct(t.bruto_pct) + ': <b>' + (mas ? L('más', 'more') : L('menos', 'less')) + L(' que la mayoría de su temporada', ' than most of its season') + '</b>' + L(' (la típica, ', ' (the typical one, ') + pct(t.temporada_pct) + ').</p>';
+  }
   function sticker(t){
     if (!deMiRubro(t)) return '';
     var id = 'st-' + t.id + '-' + (sticker.n = (sticker.n || 0) + 1);
@@ -1226,7 +1232,7 @@ function curvita(t){
                 '<a class="boton lt-ver" href="#t/' + t.id + '">Ver el análisis <span aria-hidden="true">→</span><span class="sr">' + L(' de ', ': ') + esc(t.nombre) + '</span></a>' +
                 '<p class="lt-sp-meta">' + (RUBRO_NOM[t.rubro] || '') + (deMiRubro(t) ? ' · <b>tu rubro</b>' : '') + ' · la nombró <a href="' + t.url_fuente + '" target="_blank" rel="noopener">' + t.medio + '<span class="sr"> (se abre en otra pestaña)</span></a></p>' +
                 '</div><div class="lt-sp-chica"><span class="f">' + img(t, 2) + '</span>' + curvita(t) +
-                '<div class="lt-sp-datos"><div class="lt-sp-nums"><div><b>' + pct(t.bruto_pct) + '</b><span>búsquedas</span></div><div><b class="' + (t.veredicto === 'riesgo' ? 'riesgo-num' : '') + '">' + pct(t.cambio_pct) + '</b><span>contra su temporada</span></div></div>' +
+                '<div class="lt-sp-datos"><div class="lt-sp-nums"><div><b>' + pct(t.bruto_pct) + '</b><span>búsquedas</span></div><div><b class="' + (t.veredicto === 'riesgo' ? 'riesgo-num' : '') + '">' + pct(t.cambio_pct) + '</b><span>contra su temporada</span></div></div>' + porque(t) +
                 '<div class="lt-sp-acc"><p class="lt-sp-conf">Confianza ' + t.confianza.toLowerCase() + ' · apuesta ' + APUESTA[t.apuesta].toLowerCase() + (pieCautela(t) ? ' · ' + pieCautela(t).toLowerCase() : '') + '</p></div></div></div>' +
                 prensaHTML(t, 1) + '</div>' +
               '<a class="lt-sp-alta" href="#t/' + t.id + '" aria-label="' + esc(t.nombre) + ': ver el análisis">' + img(t, 1) + '<span class="lt-sellos">' + sello(t) + '</span>' + sticker(t) + pie(t, 1) + '</a></article>';
@@ -1289,7 +1295,7 @@ function curvita(t){
         '<div class="lt-f-izq"><h1 class="titulo-foco" tabindex="-1">' + t.nombre + '</h1>' +
           '<p class="donde">' + nomS(t.temporada) + ' · ' + (RUBRO_NOM[t.rubro] || '') + ' · desfiles de ' + mes(t.mes_desfile) + '</p>' +
           '<div class="lt-f-chica"><span class="f">' + img(t, 2) + '</span>' + curvita(t) + '</div>' +
-          '<div class="lt-sp-nums grande"><div><b>' + pct(t.bruto_pct) + '</b><span>búsquedas de «' + esc(t.termino) + '»</span></div><div><b class="' + (sube ? '' : 'riesgo-num') + '">' + pct(t.cambio_pct) + '</b><span>' + (sube ? 'por encima' : 'por debajo') + ' de su temporada</span></div></div>' +
+          '<div class="lt-sp-nums grande"><div><b>' + pct(t.bruto_pct) + '</b><span>búsquedas de «' + esc(t.termino) + '»</span></div><div><b class="' + (sube ? '' : 'riesgo-num') + '">' + pct(t.cambio_pct) + '</b><span>' + (sube ? 'por encima' : 'por debajo') + ' de su temporada</span></div></div>' + porque(t) +
           '<dl class="lt-f-datos"><div><dt>Confianza</dt><dd>' + t.confianza + '</dd></div><div><dt>Cuánto apostar</dt><dd>' + APUESTA[t.apuesta] + '</dd></div><div><dt>Fuente</dt><dd><a href="' + t.url_fuente + '" target="_blank" rel="noopener">' + t.medio + '</a></dd></div><div><dd><span class="tag">Calculado</span></dd></div></dl>' +
           prensaHTML(t) +
         '</div>' +
